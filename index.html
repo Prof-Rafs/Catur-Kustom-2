@@ -616,6 +616,38 @@
   z-index: 10;
 }
   }
+/* Kotak Karakter Leader Marskin */
+#coach-marskin-box {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 999;
+  pointer-events: none;
+}
+#marskin-bubble {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 2px solid #6366f1;
+  padding: 10px 14px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 0.85rem;
+  max-width: 220px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+  transition: transform 0.2s ease;
+}
+#marskin-avatar {
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.marskin-bounce {
+  transform: translateY(-10px) scale(1.08);
+}
+
 </style>
 <link rel="manifest" href="./manifest.json">
 
@@ -1621,6 +1653,39 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
 
+
+<div id="coach-marskin-box">
+  <div id="marskin-bubble">Halo! Aku Leader Marskin. Ayo tunjukkan taktik gambit terbaikmu!</div>
+  <img id="marskin-avatar" src="./marskin.png" alt="Leader Marskin">
+</div>
+
+<script>
+  // Fungsi agar Leader Marskin berkomentar dan memantul saat evaluasi langkah muncul
+  function marskinSpeak(pesan) {
+    const bubble = document.getElementById('marskin-bubble');
+    const avatar = document.getElementById('marskin-avatar');
+    if (!bubble || !avatar) return;
+    
+    bubble.textContent = pesan;
+    avatar.classList.add('marskin-bounce');
+    setTimeout(() => avatar.classList.remove('marskin-bounce'), 350);
+  }
+
+  // Otomatis mendeteksi papan catur diklik untuk memberi reaksi acak yang seru
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.square')) {
+      const reaksi = [
+        "Langkah yang menarik! Pertahankan posisimu.",
+        "Hati-hati dengan jalur Treepot dan Fireworksky!",
+        "Apakah ini jebakan gambit rahasiamu?",
+        "Fokus ke pertahanan Raja, jangan lengah!",
+        "Bagus! Terus tekan pertahanan lawan!"
+      ];
+      const acak = reaksi[Math.floor(Math.random() * reaksi.length)];
+      marskinSpeak(acak);
+    }
+  });
 </script>
+
 </body>
 </html>
