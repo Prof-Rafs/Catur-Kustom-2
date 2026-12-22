@@ -871,8 +871,8 @@
       `;
       container.appendChild(item);
     });
-    document.getElementById('badge-counter-text').textContent =
-      `Mode AI: Kumpulkan semua 11 lencana evaluasi langkah! (${unlockedBadges.length}/11 terkumpul)`;
+    document.getElementById('badge-counter-text').textContent =`Mode AI: Kumpulkan semua 11 lencana evaluasi langkah! (${unlockedBadges.length}/11 terkumpul) <a href="terms-of-service.html" style="color: #8b8fa3; font-size: 12px; text-decoration: underline; margin-left: 8px;">Terms of Service</a>`;
+
   }
 
   function unlockBadge(id) {
@@ -1653,7 +1653,7 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js');
 }
 
-
+</script>
 <div id="coach-marskin-box">
   <div id="marskin-bubble">Halo! Aku Leader Marskin. Ayo tunjukkan taktik gambit terbaikmu!</div>
   <img id="marskin-avatar" src="./marskin.png" alt="Leader Marskin">
