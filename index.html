@@ -871,7 +871,8 @@
       `;
       container.appendChild(item);
     });
-    document.getElementById('badge-counter-text').textContent =`Mode AI: Kumpulkan semua 11 lencana evaluasi langkah! (${unlockedBadges.length}/11 terkumpul) <a href="terms-of-service.html" style="color: #8b8fa3; font-size: 12px; text-decoration: underline; margin-left: 8px;">Terms of Service</a>`;
+   document.getElementById('badge-counter-text').textContent = `Mode AI: Kumpulkan semua 11 lencana evaluasi langkah! (${unlockedBadges.length}/11 terkumpul)`;
+
 
   }
 
@@ -1685,7 +1686,18 @@ if ('serviceWorker' in navigator) {
       marskinSpeak(acak);
     }
   });
+<script>
+  const tos = document.createElement('a');
+  tos.href = 'terms-of-service.html';
+  tos.textContent = 'Terms of Service';
+  tos.style.cssText = 'position:fixed; bottom:18px; left:18px; z-index:2147483647; background:#1e2235; color:#a78bfa; border:1px solid #6d28d9; padding:8px 14px; border-radius:8px; font-size:12px; font-family:sans-serif; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.5);';
+  document.documentElement.appendChild(tos);
 </script>
-
 </body>
 </html>
+
+
+
+
+
+
