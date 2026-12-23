@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="./manifest.json">
+
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Catur Kustomku 3D - Treepot &amp; Fireworksky</title>
 <style>
@@ -341,6 +344,10 @@ function rMov() { const l = document.getElementById('mlist'); l.innerHTML = ''; 
 function undo() { if (!snaps.length || over) return; const s = JSON.parse(snaps.pop()); brd = s.brd; trn = s.trn; hist = s.hist; lm = s.lm; sel = null; vms = new Array(); document.getElementById('tlbl').textContent = 'Giliran: ' + (trn==='w'?'Putih':'Hitam'); rMov(); draw(); }
 function resign() { over = true; document.getElementById('got').textContent = 'MENYERAH!'; om('m-go'); }
 rBad(); initProf();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
 </script>
 </body>
 </html>
