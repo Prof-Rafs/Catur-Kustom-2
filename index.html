@@ -1,376 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
+
 <head>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="manifest" href="./manifest.json">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Catur Kustomku Halloween &amp; 5-in-1 Studio</title>
-  <style>
-    :root{--bg:#0f111a;--panel:#161925;--card:#1e2233;--bd:#2a2f45;--pur:#5b3df5;--txt:#f1f5f9;--mut:#94a3b8}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif;user-select:none}
-    body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    #main-menu{background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:26px;max-width:820px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-    .menu-card{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:20px 10px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s}
-    .menu-card:hover{border-color:var(--pur);transform:translateY(-2px)}
-    #lobby,#arena{background:var(--panel);border:1px solid var(--bd);border-radius:16px;padding:20px;display:none;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-    #lobby{max-width:780px;width:100%}#arena{max-width:940px;width:100%}
-    .side{width:105px;display:flex;flex-direction:column;gap:8px}
-    .mbtn{background:var(--card);border:2px solid transparent;border-radius:12px;padding:12px 6px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-size:12px;font-weight:700}
-    .mbtn.act{border-color:var(--pur);background:rgba(91,61,245,.15);color:#fff}
-    .main{flex:1;display:flex;flex-direction:column;gap:14px}
-    .sbtn{background:var(--pur);color:#fff;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;cursor:pointer}
-    .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-    .bitem{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
-    .bbox{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
-    .bbox.lock{filter:grayscale(.8) brightness(.45)}
-    .lbot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);padding-top:12px}
-    .pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);padding:4px 12px 4px 4px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:700}
-    .av{width:28px;height:28px;border-radius:50%;background:var(--pur);display:flex;align-items:center;justify-content:center;object-fit:cover}
-    .ibtn{background:var(--card);border:1px solid var(--bd);color:var(--mut);width:34px;height:34px;border-radius:9px;cursor:pointer}
-    .stk{background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.5);padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800;color:#fb923c;display:flex;align-items:center;gap:5px}
-    .alrt{background:#ef4444;color:#fff;width:16px;height:16px;border-radius:50%;font-size:10px;display:none;align-items:center;justify-content:center}
-    .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px}
-    .bsm{background:var(--card);border:1px solid var(--bd);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-    .b3d{background:#0ea5e9!important;border-color:#38bdf8!important}
-    .ban{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut);margin-bottom:10px}
-    .eval-pill{padding:2px 7px;border-radius:5px;color:#fff;font-weight:800;font-size:11px}
-    .stage{perspective:900px;padding:6px}
-    .brd{display:grid;grid-template-columns:repeat(8,54px);grid-template-rows:repeat(8,54px);border:3px solid #334155;border-radius:8px;transition:transform .5s}
-    .brd.mode3d{transform:rotateX(38deg) rotateZ(var(--rz,0deg)) scale(.92);box-shadow:0 24px 35px rgba(0,0,0,.85);border-bottom:12px solid #1e293b}
-    .sq{width:54px;height:54px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
-    .lt{background:#cbd5e1}.dk{background:#8fa1b5}
-    body.wood .lt{background:#e6ccb2}body.wood .dk{background:#b08968}
-    body.em .lt{background:#d8f3dc}body.em .dk{background:#52b788}
-    .sel{background:rgba(91,61,245,.6)!important}.lm{box-shadow:inset 0 0 0 3px #facc15}
-    .vm::after{content:'';width:14px;height:14px;border-radius:50%;background:rgba(15,23,42,.4);position:absolute}
-    .vc::after{content:'';width:44px;height:44px;border-radius:50%;border:4px solid #ef4444;position:absolute}
-    .pw{width:44px;height:44px;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .4s}
-    .brd.mode3d .pw{transform:rotateX(-35deg) translateY(-8px) scale(1.1);filter:drop-shadow(0 8px 4px rgba(0,0,0,.6))}
-    .rpan{width:270px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--bd);padding-left:16px}
-    .mlist{flex:1;overflow-y:auto;max-height:340px;display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:12px}
-    .mrow{display:grid;grid-template-columns:26px 1fr 1fr;background:var(--card);padding:5px 8px;border-radius:6px}
-    .crow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-    .mod{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50}
-    .mcard{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:20px;width:90%;max-width:360px;text-align:center}
-    .inp{width:100%;background:var(--card);border:1px solid var(--bd);color:#fff;padding:8px;border-radius:8px;margin:8px 0}
-    .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
-    .opt{background:var(--card);border:1px solid var(--bd);padding:7px;border-radius:8px;font-size:12px;cursor:pointer}
-    .opt.s{background:var(--pur)}
-    #mars{position:fixed;bottom:14px;right:14px;display:flex;align-items:flex-end;gap:8px;pointer-events:none;z-index:30}
-    #mbub{background:#1e293b;border:2px solid #6366f1;padding:8px 12px;border-radius:12px;font-size:12px;max-width:200px}
-    .app-win{display:none;background:var(--panel);border:1px solid var(--bd);border-radius:12px;width:100%;max-width:980px;height:560px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.8);flex-direction:column}
-  </style>
-</head>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catur Kustomku — Desktop</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#20242b;--muted:#687386;--accent:#2563eb;--line:#dfe5ee;--shadow:0 14px 38px #26344a18}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf1fb,#f7f8fc 55%,#e8edf7);font:14px "Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input,textarea,select{font:inherit}button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;cursor:pointer;color:inherit}button:hover{background:#eef4ff;border-color:#b9cdf8}button.primary{background:var(--accent);border-color:var(--accent);color:white}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#ffffffc9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{font-weight:750;font-size:18px;display:flex;gap:10px;align-items:center}.brandmark{background:#1e3a8a;color:white;border-radius:12px;padding:8px 10px}
+main{max-width:1180px;margin:30px auto;padding:0 20px}.welcome{margin-bottom:22px}.welcome h1{font-size:30px;margin:0 0 6px}.welcome p{color:var(--muted);margin:0}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.app{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left;min-height:155px;transition:.18s}.app:hover{transform:translateY(-3px);background:#fff}.ico{font-size:30px;margin-bottom:14px}.app h2{font-size:17px;margin:0 0 6px}.app p{color:var(--muted);margin:0;line-height:1.45}.tag{font-size:11px;color:#315aa8;background:#edf3ff;border-radius:99px;padding:4px 8px;display:inline-block;margin-top:13px}
+.window{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.window.active{display:block}.winbar{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;background:#f8faff;border-bottom:1px solid var(--line)}.winbar strong{font-size:15px}.winbody{padding:20px;min-height:430px}.back{margin-bottom:15px}.muted{color:var(--muted)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+.calc{max-width:360px;margin:auto;background:#f7f9fc;padding:18px;border:1px solid var(--line);border-radius:18px}.display{font-size:34px;text-align:right;padding:22px 12px;min-height:85px;overflow:hidden}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calcgrid button{font-size:18px;padding:17px 5px;background:#fff}.calcgrid .op{background:#edf3ff}.calcgrid .eq{background:#2563eb;color:#fff}
+.painttools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.painttools label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);padding:6px 9px;border-radius:9px;background:#fff}.painttools input[type=color]{width:30px;height:28px;border:0;padding:0}.painttools input[type=range]{width:90px}#paintCanvas{width:100%;height:min(58vh,520px);background:#fff;border:1px solid #cbd5e1;border-radius:12px;touch-action:none;display:block}
+.media{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:18px}.screen{background:#111827;border-radius:14px;min-height:300px;display:grid;place-items:center;color:#d1d5db;padding:12px}.screen video{width:100%;max-height:480px}.playlist{border:1px solid var(--line);border-radius:12px;padding:14px}.playlist button{width:100%;text-align:left;margin-top:8px}
+.blocks{display:grid;grid-template-columns:190px 1fr 1fr;gap:14px}.palette,.workspace,.output{border:1px solid var(--line);border-radius:13px;padding:13px;min-height:310px;background:#fafcff}.block{display:block;width:100%;text-align:left;margin:7px 0;background:#fff7d6;border-color:#f1d48a}.block.motion{background:#e5f2ff;border-color:#a7d0fa}.block.look{background:#f2eaff;border-color:#d5b8fa}.workspace .placed{background:#fff;border:1px solid var(--line);padding:10px;border-radius:9px;margin:8px 0}.output pre{white-space:pre-wrap;line-height:1.5}
+#chessBoard{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,560px);aspect-ratio:1;border:5px solid #40543b;border-radius:5px;overflow:hidden;box-shadow:0 10px 24px #17231330}.sq{border:0;border-radius:0;padding:0;display:grid;place-items:center;aspect-ratio:1;position:relative}.light{background:#eeeed2}.dark{background:#769656}.sq.sel{outline:4px solid #facc15;outline-offset:-4px}.sq:focus-visible{outline:3px solid #2563eb;outline-offset:-3px;z-index:1}.chesslayout{display:flex;gap:22px;flex-wrap:wrap}.chessside{min-width:200px;flex:1}.piece{width:86%;height:86%;display:grid;place-items:center;filter:drop-shadow(0 2px 1px #0003)}.piece svg{width:100%;height:100%;display:block}.piece.white{color:#faf9f2}.piece.black{color:#24262b}
+.guide{max-width:780px;line-height:1.65}.guide h3{margin-bottom:4px}.guide li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:700px){.media{grid-template-columns:1fr}.blocks{grid-template-columns:1fr}.winbody{padding:13px}.welcome h1{font-size:24px}}
+
+/* Chess.com-inspired playing room */
+#chess.window{background:#f7f7f7}.chessroom{background:#262522;color:#f5f5f5;border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(280px, min(62vw,620px)) minmax(245px,1fr);gap:18px;align-items:start}.chessmain{min-width:0}.chess-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.chess-top select{background:#3c3a36;color:#fff;border:1px solid #5a5852;border-radius:8px;padding:8px}.chess-player{background:#3a3935;border-radius:8px;padding:9px 12px;margin:7px 0;display:flex;align-items:center;gap:9px;color:#fff}.avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#777;font-size:17px}.chess-sidepanel{background:#312f2b;border-radius:10px;overflow:hidden;min-height:440px}.chess-tabs{display:flex;background:#22211f}.chess-tabs button{flex:1;border:0;border-radius:0;background:transparent;color:#ddd}.chess-tabs button.active{background:#3d3b36;color:white;border-bottom:3px solid #81b64c}.chess-panel-content{padding:16px;color:#eee}.chess-panel-content h3{margin:0 0 8px}.chess-panel-content p{color:#c9c7c1;line-height:1.5}.chess-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.chess-actions button{background:#484640;color:#fff;border-color:#5d5b54}.chess-actions button.primary{background:#81b64c;color:#18220f;border-color:#81b64c}.chesslayout{display:block}.chessside{display:none}#chessBoard{width:100%;border:0;border-radius:2px;box-shadow:0 8px 24px #0006}.sq.light{background:#eeeed2}.sq.dark{background:#769656}.piece{width:91%;height:91%}.piece svg{filter:drop-shadow(0 1px 1px #0004)}.chessroom .sq{cursor:pointer}.chessroom .sq:hover{filter:brightness(1.06)}.chessroom .sq.sel{outline:5px solid #f6d64a;outline-offset:-5px}
+/* Four calculator modes */
+.calc-shell{max-width:900px;margin:auto;background:#f3f4f6;border:1px solid #d9dde4;border-radius:16px;overflow:hidden}.calc-head{padding:15px 18px 0}.calc-modes{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.calc-modes button{border:0;background:transparent;border-radius:7px;padding:9px 13px}.calc-modes button.active{background:#dce8fb;color:#174ea6;font-weight:700}.calc-view{padding:15px 18px 20px}.calc.standard{max-width:390px;margin:auto;background:transparent;border:0;padding:0}.calc.standard .display{font-size:40px}.calcgrid button{border-radius:9px;box-shadow:0 1px 2px #0001}.sci-grid{display:grid;grid-template-columns:repeat(5,minmax(52px,1fr));gap:7px;max-width:520px;margin:10px auto}.sci-grid button{padding:13px 4px;background:#fff;border-radius:8px}.calc-note{font-size:12px;color:#697386;text-align:center;margin-top:10px}.graph-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.graph-controls input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;min-width:190px}.graph-controls button{background:#dce8fb}#graphCanvas{width:100%;height:340px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;display:block}.programmer{max-width:700px;margin:auto}.base-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.base-tabs button.active{background:#dce8fb;border-color:#9bbcf0}.prog-display{font-size:28px;text-align:right;padding:16px;background:#fff;border:1px solid #d9dde4;border-radius:10px;margin-bottom:12px;overflow-wrap:anywhere}.base-values{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.base-values div{background:#fff;border:1px solid #e0e4ea;padding:9px;border-radius:8px;min-width:0}.base-values small{display:block;color:#697386}.prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.prog-grid button{padding:14px 5px}.prog-grid button:disabled{opacity:.35;cursor:not-allowed}
+/* Scratch 3.0-inspired editor */
+.scratch-app{background:#f7f8fc;border:1px solid #d8deea;border-radius:12px;overflow:hidden}.scratch-top{background:#fff;border-bottom:1px solid #dce1eb;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.scratch-logo{font-weight:800;color:#855cd6;font-size:18px}.scratch-stagebar{display:flex;gap:8px;margin-left:auto}.scratch-stagebar button{padding:7px 10px}.scratch-layout{display:grid;grid-template-columns:155px minmax(210px,1fr) minmax(245px,34%);min-height:470px}.scratch-cats{background:#fff;border-right:1px solid #dce1eb;padding:10px 7px}.scratch-cat{width:100%;text-align:left;border:0;border-radius:8px;margin:2px 0;color:white;font-weight:700;padding:11px 10px}.scratch-cat.active{outline:3px solid #2223;filter:brightness(.95)}.scratch-palette{padding:12px;background:#f7f8fc;border-right:1px solid #dce1eb;overflow:auto}.scratch-palette h3{font-size:14px;margin:0 0 10px;color:#4b5563}.scratch-block{display:block;width:max-content;max-width:100%;text-align:left;color:white;border:0;border-radius:8px 8px 8px 2px;padding:10px 13px;margin:8px 0;font-weight:650;box-shadow:0 2px #0002;cursor:grab}.scratch-block:active{cursor:grabbing}.scratch-workspace{background:#fff;position:relative;padding:15px;min-height:470px;overflow:auto}.workspace-title{font-weight:700;color:#64748b;font-size:13px;margin-bottom:12px}.scratch-stack{min-height:250px;border:2px dashed #d6dce7;border-radius:12px;padding:10px}.scratch-placed{color:white;padding:10px 13px;margin:5px 0;border-radius:8px;width:max-content;max-width:100%;box-shadow:0 2px #0002}.scratch-placed button{padding:2px 6px;margin-left:10px;background:#ffffff33;color:white;border:0}.scratch-stage{background:#eef1f7;padding:14px;display:flex;flex-direction:column;gap:10px}.stage-screen{background:#fff;border:1px solid #cbd5e1;aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:5px;background-image:linear-gradient(#eef6ff 1px,transparent 1px),linear-gradient(90deg,#eef6ff 1px,transparent 1px);background-size:20px 20px}.sprite{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:44px;transition:left .3s,top .3s}.sprite-say{position:absolute;top:10px;left:10px;background:white;border:2px solid #94a3b8;border-radius:12px;padding:7px 10px;max-width:80%;display:none}.stage-controls{display:flex;gap:7px;flex-wrap:wrap}.stage-controls button{flex:1}.scratch-caption{font-size:12px;color:#64748b}
+@media(max-width:850px){.chessroom{grid-template-columns:1fr}.chess-sidepanel{min-height:260px}.scratch-layout{grid-template-columns:115px minmax(170px,1fr)}.scratch-stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(180px,1fr) 1fr;align-items:center}.stage-screen{max-width:340px;width:100%}}
+@media(max-width:560px){.scratch-layout{grid-template-columns:1fr}.scratch-cats{display:flex;overflow:auto;gap:5px}.scratch-cat{min-width:110px;width:auto}.scratch-palette{max-height:210px}.scratch-stage{grid-template-columns:1fr}.base-values{grid-template-columns:repeat(2,1fr)}.chessroom{padding:9px}}
+
+</style></head>
 <body>
-
-  <div id="main-menu">
-    <h2>Menu Utama</h2>
-    <p style="color:var(--mut);font-size:13px;margin-top:4px">Pilih aplikasi studio yang ingin kamu buka</p>
-    <div class="menu-grid">
-      <button class="menu-card" onclick="openApp('chess')">
-        <span style="font-size:38px">&#127875;</span>
-        <b style="font-size:15px">Catur Kustomku</b>
-        <span style="font-size:11px;color:var(--mut)">Halloween Edition &bull; Raja 5 Nyawa</span>
-      </button>
-      <button class="menu-card" onclick="openApp('calc')">
-        <span style="font-size:38px">&#129518;</span>
-        <b style="font-size:15px">Kalkulator</b>
-        <span style="font-size:11px;color:var(--mut)">4 Mode + Nada Grafik</span>
-      </button>
-      <button class="menu-card" onclick="openApp('paint')">
-        <span style="font-size:38px">&#127912;</span>
-        <b style="font-size:15px">Paint Studio</b>
-        <span style="font-size:11px;color:var(--mut)">10 Brushes + Flood Fill + Save PNG</span>
-      </button>
-      <button class="menu-card" onclick="document.getElementById('main-menu').style.display='none';document.getElementById('mars').style.display='none';let tv=document.getElementById('tv-app');if(!tv){tv=document.createElement('div');tv.id='tv-app';tv.className='app-win';tv.innerHTML='<div style=\'display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111420;border-bottom:1px solid var(--bd)\'><div style=\'display:flex;gap:10px;align-items:center\'><button class=\'bsm\' onclick=\'openApp(&quot;menu&quot;)\'>&#8592; Menu</button><b>&#127916; Films &amp; TV</b></div><label class=\'bsm\' style=\'background:var(--pur);padding:7px 14px;cursor:pointer\'>&#128193; Choose MP4 To Watch <input type=\'file\' accept=\'video/*\' style=\'display:none\' onchange=\'loadVid(this)\'></label></div><div style=\'flex:1;display:flex;overflow:hidden\'><div style=\'flex:1;background:#090b12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px\'><div id=\'tv-banner\' style=\'text-align:center;max-width:460px;padding:24px;background:linear-gradient(135deg,#14532d,#0f172a);border:2px solid #22c55e;border-radius:16px\'><div style=\'font-size:44px\'>&#129464;&#8205;&#9794;&#65039;&#128994;</div><h3 style=\'font-size:20px;color:#4ade80;margin:8px 0\'>Avengers: Doomsday</h3><p style=\'font-size:12px;color:#cbd5e1\'>Klik <b>Choose MP4 To Watch</b> di kanan atas untuk memutar file MP4 dari perangkatmu!</p></div><video id=\'tv-vid\' controls style=\'display:none;width:100%;height:100%;max-height:480px;border-radius:10px\'></video></div><div style=\'width:240px;border-left:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px\'><b>Daftar Tontonan</b><button class=\'bsm\' style=\'background:#14532d;border-color:#22c55e;text-align:left\' onclick=\'showDoomsday()\'>&#11088; Avengers: Doomsday</button><div style=\'display:flex;gap:4px\'><input id=\'tv-inp\' class=\'inp\' style=\'margin:0\' placeholder=\'Tambah judul...\'><button class=\'bsm\' style=\'background:var(--pur)\' onclick=\'addWatch()\'>+</button></div><div id=\'tv-list\' style=\'flex:1;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:5px\'></div></div></div>';document.body.appendChild(tv);}tv.style.display='flex';renderWatch();"
-
-        <span style="font-size:38px">&#127916;</span>
-        <b style="font-size:15px">Films &amp; TV</b>
-        <span style="font-size:11px;color:var(--mut)">Video Player &amp; Watchlist</span>
-      </button>
-      <button class="menu-card" onclick="openApp('code')">
-        <span style="font-size:38px">&#129513;</span>
-        <b style="font-size:15px">Codeblock's Coding</b>
-        <span style="font-size:11px;color:var(--mut)">Visual Block Programming</span>
-      </button>
-    </div>
-  </div>
-
-  <div id="lobby">
-    <div class="side">
-      <button class="mbtn act" data-m="ai" onclick="selM('ai')"><span>&#129302;</span>vs AI</button>
-      <button class="mbtn" data-m="pvp" onclick="selM('pvp')"><span>&#128101;</span>2 Orang</button>
-      <button class="mbtn" data-m="coach" onclick="selM('coach')"><span>&#127891;</span>Coach</button>
-      <button class="mbtn" onclick="openApp('menu')"><span>&#8592;</span>Menu</button>
-    </div>
-    <div class="main">
-      <button class="sbtn" onclick="start()">&#9654; <span id="stxt">MAIN BERSAMA AI</span></button>
-      <div class="bgrid" id="bgrid"></div>
-      <div class="lbot">
-        <div style="display:flex;gap:8px;align-items:center">
-          <div class="pill" onclick="om('m-set')"><img id="avimg" class="av" style="display:none"><div id="avfb" class="av">&#128081;</div><span id="pname">Pemain</span></div>
-          <button class="ibtn" onclick="om('m-fr')" title="Friends">&#128101;</button>
-          <button class="ibtn" onclick="om('m-tos')" title="Terms of Service">&#9993;</button>
-          <button class="ibtn" onclick="om('m-set')" title="Settings">&#9881;</button>
-        </div>
-        <div class="stk">&#128293;<span id="scnt">0</span><span class="alrt" id="salrt">!</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="arena">
-    <div>
-      <div class="top">
-        <button class="bsm" onclick="back()">&#8592; Lobi</button>
-        <b id="tlbl" style="font-size:14px">Giliran: Putih</b>
-        <div style="display:flex;gap:5px">
-          <button class="bsm" onclick="flip()">Flip Board</button>
-          <button class="bsm" id="b3d" onclick="tog3D()">Mode 3D</button>
-          <button class="bsm" style="background:var(--pur)" onclick="reset()">New Game</button>
-        </div>
-      </div>
-      <div class="ban" id="ban"><b>4 Jack-o'-Lantern</b> &amp; <b>Raja 5 Nyawa</b> siap bertarung!</div>
-      <div class="stage"><div class="brd" id="brd"></div></div>
-    </div>
-    <div class="rpan">
-      <div><b>Daftar Gerakan</b><div class="mlist" id="mlist"></div></div>
-      <div class="crow">
-        <button class="bsm" onclick="undo()" title="Undo">&#8617;</button>
-        <button class="bsm" onclick="rot3D(-15)" title="Putar 3D Kiri">&#8634; 3D</button>
-        <button class="bsm" onclick="rot3D(15)" title="Putar 3D Kanan">&#8635; 3D</button>
-        <button class="bsm" onclick="resign()" title="Menyerah">&#127987;</button>
-        <button class="bsm" onclick="om('m-set')" title="Settings">&#9881;</button>
-      </div>
-    </div>
-  </div>
-  <div id="calc-app" class="app-win" style="background:#1c1c1c;border-color:#333">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#181818;border-bottom:1px solid #2b2b2b">
-      <div style="display:flex;align-items:center;gap:12px"><button class="bsm" onclick="openApp('menu')">&#8592; Menu</button><b id="calc-title" style="font-size:16px">&#9776; Standard</b></div>
-      <div style="display:flex;gap:6px"><button class="bsm ctab b3d" data-t="std" onclick="setCT('std',this)">Standard</button><button class="bsm ctab" data-t="sci" onclick="setCT('sci',this)">Scientific</button><button class="bsm ctab" data-t="grp" onclick="setCT('grp',this)">Graphing</button><button class="bsm ctab" data-t="prg" onclick="setCT('prg',this)">Programmer</button></div>
-    </div>
-    <div id="calc-body" style="flex:1;display:flex;overflow:hidden"></div>
-  </div>
-
-    <div id="paint-app" class="app-win" style="background:#e5e7eb;color:#111">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:#1e293b;color:#fff">
-      <button class="bsm" onclick="openApp('menu')">&#8592; Menu</button>
-      <div style="display:flex;gap:4px"><button class="bsm ptab b3d" data-p="brush" onclick="setPT('brush',this)">Brushes</button><button class="bsm ptab" data-p="2d" onclick="setPT('2d',this)">2D shapes</button><button class="bsm ptab" data-p="3d" onclick="setPT('3d',this)">3D shapes</button><button class="bsm ptab" data-p="stk" onclick="setPT('stk',this)">Stickers</button><button class="bsm ptab" data-p="txt" onclick="setPT('txt',this)">Text</button><button class="bsm ptab" data-p="eff" onclick="setPT('eff',this)">Effects</button><button class="bsm ptab" data-p="cnv" onclick="setPT('cnv',this)">Canvas</button></div>
-      <div style="display:flex;gap:6px"><button class="bsm" onclick="pUndo()">&#8617; Undo</button><button class="bsm" style="background:#16a34a" onclick="pSave()">&#128190; Save</button></div>
-    </div>
-    <div style="flex:1;display:flex;overflow:hidden">
-      <div style="flex:1;background:linear-gradient(#cbd5e1,#94a3b8);display:flex;align-items:center;justify-content:center;position:relative">
-        <canvas id="pcanv" width="660" height="430" style="background:#ffffff;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:crosshair;touch-action:none"></canvas>
-        <button onclick="pSave()" style="position:absolute;bottom:12px;left:12px;background:#2563eb;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer">&#128190; Save PNG</button>
-      </div>
-      <div id="pside" style="width:245px;background:#f8fafc;border-left:1px solid #cbd5e1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;font-size:12px"></div>
-    </div>
-  </div>
-
-  <div id="tv-app" class="app-win">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111420;border-bottom:1px solid var(--bd)">
-      <div style="display:flex;gap:10px;align-items:center"><button class="bsm" onclick="openApp('menu')">&#8592; Menu</button><b>&#127916; Films &amp; TV</b></div>
-      <label class="bsm" style="background:var(--pur);padding:7px 14px;cursor:pointer">&#128193; Choose MP4 To Watch <input type="file" accept="video/mp4,video/*" style="display:none" onchange="loadVid(this)"></label>
-    </div>
-    <div style="flex:1;display:flex;overflow:hidden">
-      <div style="flex:1;background:#090b12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px">
-        <div id="tv-banner" style="text-align:center;max-width:460px;padding:24px;background:linear-gradient(135deg,#14532d,#0f172a);border:2px solid #22c55e;border-radius:16px">
-          <div style="font-size:44px">&#129464;&#8205;&#9794;&#65039;&#128994;</div>
-          <h3 style="font-size:20px;color:#4ade80;margin:8px 0">Avengers: Doomsday</h3>
-          <p style="font-size:12px;color:#cbd5e1;line-height:1.5">Marvel Studios &bull; Dibintangi Robert Downey Jr. sebagai Doctor Doom. Klik <b>Choose MP4 To Watch</b> di kanan atas untuk memutar file film/trailer MP4 dari perangkatmu!</p>
-        </div>
-        <video id="tv-vid" controls style="display:none;width:100%;height:100%;max-height:480px;border-radius:10px"></video>
-      </div>
-      <div style="width:240px;border-left:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px">
-        <b>Daftar Tontonan</b>
-        <button class="bsm" style="background:#14532d;border-color:#22c55e;text-align:left" onclick="showDoomsday()">&#11088; Avengers: Doomsday</button>
-        <div style="display:flex;gap:4px"><input id="tv-inp" class="inp" style="margin:0" placeholder="Tambah judul..."><button class="bsm" style="background:var(--pur)" onclick="addWatch()">+</button></div>
-        <div id="tv-list" style="flex:1;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:5px"></div>
-      </div>
-    </div>
-  </div>
-
-
-  <div id="tv-app" class="app-win">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111420;border-bottom:1px solid var(--bd)">
-      <div style="display:flex;gap:10px;align-items:center"><button class="bsm" onclick="openApp('menu')">&#8592; Menu</button><b>&#127916; Films &amp; TV</b></div>
-      <label class="bsm" style="background:var(--pur);padding:7px 14px;cursor:pointer">&#128193; Choose MP4 To Watch <input type="file" accept="video/mp4,video/*" style="display:none" onchange="loadVid(this)"></label>
-    </div>
-    <div style="flex:1;display:flex;overflow:hidden">
-      <div style="flex:1;background:#090b12;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:14px">
-        <div id="tv-banner" style="text-align:center;max-width:460px;padding:24px;background:linear-gradient(135deg,#14532d,#0f172a);border:2px solid #22c55e;border-radius:16px">
-          <div style="font-size:44px">&#129464;&#8205;&#9794;&#65039;&#128994;</div>
-            <div id="tv-app" class="app-win">
-</div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111420;border-bottom:1px solid var(--bd)">
-      <div style="display:flex;gap:10px;align-items:center"><button class="bsm" onclick="openApp('menu')">&#8592; Menu</button><b>&#127916; Films &amp; TV</b></div>
-      <label class="bsm" style="background:var(--pur);padding:7px 14px;cursor:pointer">&#128193; Choose MP4 To Watch <input type="file" accept="video/mp4,video/*" style="display:none" onchange="loadVid(this)"></label>
-    </div>
-    <div style="flex:1;display:flex;overflow:hidden">
-      <div style="flex:1;background:#090b12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px">
-        <div id="tv-banner" style="text-align:center;max-width:460px;padding:24px;background:linear-gradient(135deg,#14532d,#0f172a);border:2px solid #22c55e;border-radius:16px">
-          <div style="font-size:44px">&#129464;&#8205;&#9794;&#65039;&#128994;</div>
-          <h3 style="font-size:20px;color:#4ade80;margin:8px 0">Avengers: Doomsday</h3>
-          <p style="font-size:12px;color:#cbd5e1;line-height:1.5">Marvel Studios &bull; Dibintangi Robert Downey Jr. sebagai Doctor Doom. Klik <b>Choose MP4 To Watch</b> di kanan atas untuk memutar file film/trailer MP4 dari perangkatmu!</p>
-        </div>
-        <video id="tv-vid" controls style="display:none;width:100%;height:100%;max-height:480px;border-radius:10px"></video>
-      </div>
-      <div style="width:240px;border-left:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px">
-        <b>Daftar Tontonan</b>
-        <button class="bsm" style="background:#14532d;border-color:#22c55e;text-align:left" onclick="showDoomsday()">&#11088; Avengers: Doomsday</button>
-        <div style="display:flex;gap:4px"><input id="tv-inp" class="inp" style="margin:0" placeholder="Tambah judul..."><button class="bsm" style="background:var(--pur)" onclick="addWatch()">+</button></div>
-        <div id="tv-list" style="flex:1;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:5px"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="mod" id="m-fr"><div class="mcard"><h3>Friends</h3><p style="font-size:13px;color:var(--mut);margin:10px 0">Leader Marskin (Online) &bull; Bot Jack-o'-Lantern (Siap)</p><button class="sbtn" style="width:100%;padding:10px" onclick="cm('m-fr')">Tutup</button></div></div>
-  <div class="mod" id="m-tos"><div class="mcard"><h3>Terms of Service</h3><p style="font-size:12px;color:var(--mut);margin:10px 0;text-align:left">1. Main sportif.<br>2. 4 Treepot Jack-o'-Lantern menembus 1 bidak (3 petak).<br>3. Raja punya 5 Nyawa (-1 tiap kena Skak, Skakmat di 0 nyawa).<br>4. Jaga Streak harian.</p><button class="sbtn" style="width:100%;padding:10px" onclick="cm('m-tos')">Mengerti</button></div></div>
-  <div class="mod" id="m-go"><div class="mcard"><h3 id="got">SELESAI!</h3><p id="god" style="margin:10px 0;font-size:13px"></p><button class="sbtn" style="width:100%;padding:10px" onclick="cm('m-go');reset()">New Game</button></div></div>
-  <div id="mars"><div id="mbub">Halo! Pilih Catur Halloween atau 5-in-1 Studio!</div><img src="./marskin.png" style="width:64px" onerror="this.style.display='none'"></div>
-  <div style="position:fixed;bottom:14px;left:14px;background:var(--panel);border:1px solid var(--bd);padding:8px 12px;border-radius:12px;z-index:40"><button id="bgm-btn" class="bsm" onclick="togGA()">&#127925; Nada Grafik: OFF</button></div>
-  <script>
-const BD = new Array({id:'brilliant',n:'Brilliant',i:'!!',c:'#14b8a6'},{id:'great',n:'Great',i:'!',c:'#3b82f6'},{id:'book',n:'Book',i:'B',c:'#a16207'},{id:'best',n:'Best',i:'*',c:'#4d7c0f'},{id:'good',n:'Good',i:'OK',c:'#475569'},{id:'tricky',n:'Tricky',i:'~',c:'#9333ea'},{id:'mistake',n:'Mistake',i:'?',c:'#eab308'},{id:'blunder',n:'Blunder',i:'??',c:'#dc2626'});
-let unl=JSON.parse(localStorage.getItem('ck_b')||'[]'), gm='ai', is3d=0, flp=0, rz=0, brd=new Array(), trn='w', sel=null, vms=new Array(), hist=new Array(), snaps=new Array(), lm=null, over=0;
-const om = i => document.getElementById(i).style.display='flex', cm = i => document.getElementById(i).style.display='none';
-
-function openApp(a) {
-  new Array('main-menu','lobby','arena','calc-app','paint-app','code-app').forEach(id => document.getElementById(id).style.display='none');
-  const m = {menu:'main-menu',chess:'lobby',calc:'calc-app',paint:'paint-app',tv:'tv-app',code:'code-app'};
-  document.getElementById(m[a]).style.display = a==='menu'?'block':'flex';
-  document.getElementById('mars').style.display = (a==='menu'||a==='chess')?'flex':'none';
-  if(a==='calc') setCT('std',document.querySelector('.ctab[data-t="std"]'));
-  if(a==='paint') initP();
-  if(app ==='tv') renderWatch();
-if(a==='tv'){let tv=document.getElementById('tv-app');if(!tv){tv=document.createElement('div');tv.id='tv-app';tv.className='app-win';tv.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111420;border-bottom:1px solid var(--bd)"><div style="display:flex;gap:10px;align-items:center"><button class="bsm" onclick="openApp(\'menu\')">&#8592; Menu</button><b>&#127916; Films &amp; TV</b></div><label class="bsm" style="background:var(--pur);padding:7px 14px;cursor:pointer">&#128193; Choose MP4 To Watch <input type="file" accept="video/*" style="display:none" onchange="loadVid(this)"></label></div><div style="flex:1;display:flex;overflow:hidden"><div style="flex:1;background:#090b12;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px"><div id="tv-banner" style="text-align:center;max-width:460px;padding:24px;background:linear-gradient(135deg,#14532d,#0f172a);border:2px solid #22c55e;border-radius:16px"><div style="font-size:44px">&#129464;&#8205;&#9794;&#65039;&#128994;</div><h3 style="font-size:20px;color:#4ade80;margin:8px 0">Avengers: Doomsday</h3><p style="font-size:12px;color:#cbd5e1">Klik <b>Choose MP4 To Watch</b> di kanan atas untuk memutar file MP4 dari perangkatmu!</p></div><video id="tv-vid" controls style="display:none;width:100%;height:100%;max-height:480px;border-radius:10px"></video></div><div style="width:240px;border-left:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px"><b>Daftar Tontonan</b><button class="bsm" style="background:#14532d;border-color:#22c55e;text-align:left" onclick="showDoomsday()">&#11088; Avengers: Doomsday</button><div style="display:flex;gap:4px"><input id="tv-inp" class="inp" style="margin:0" placeholder="Tambah judul..."><button class="bsm" style="background:var(--pur)" onclick="addWatch()">+</button></div><div id="tv-list" style="flex:1;overflow-y:auto;font-size:12px;display:flex;flex-direction:column;gap:5px"></div></div></div>';document.body.appendChild(tv);}tv.style.display='flex';renderWatch();}
-
-
-  if(a==='code') resetStage();
+<header><div class="brand"><span class="brandmark">♟</span> Catur Kustomku</div><div class="row"><span class="muted" id="dateLabel"></span><button onclick="showHome()">⌂ Menu</button></div></header>
+<main>
+<section id="home">
+ <div class="welcome"><h1>Selamat datang di Catur Kustomku</h1><p>Satu tempat untuk bermain, berkarya, menghitung, dan belajar.</p></div>
+ <div class="apps">
+  <button class="app" onclick="openApp('chess')"><div class="ico">♟️</div><h2>Catur Kustomku</h2><p>Masuk ke papan catur dan mainkan pertandingan.</p><span class="tag">GAME</span></button>
+  <button class="app" onclick="openApp('calculator')"><div class="ico">🧮</div><h2>Calculator</h2><p>Kalkulator sederhana dengan tampilan terinspirasi Windows 11.</p><span class="tag">TOOLS</span></button>
+  <button class="app" onclick="openApp('paint')"><div class="ico">🎨</div><h2>Paint Studio</h2><p>Menggambar bebas, memilih warna, dan menyimpan hasil.</p><span class="tag">CREATIVE</span></button>
+  <button class="app" onclick="openApp('media')"><div class="ico">🎬</div><h2>Films &amp; TV</h2><p>Pemutar video untuk file video milikmu.</p><span class="tag">MEDIA</span></button>
+  <button class="app" onclick="openApp('code')"><div class="ico">🧩</div><h2>Codeblocks</h2><p>Susun blok perintah bergaya pemrograman visual.</p><span class="tag">LEARN TO CODE</span></button>
+  <button class="app" onclick="openApp('guide')"><div class="ico">📖</div><h2>Panduan</h2><p>Kenali fitur dan cara menggunakan aplikasi.</p><span class="tag">HELP</span></button>
+ </div>
+ <p class="muted" style="margin-top:22px">🎃 Halloween Update: tema bentuk bidak dapat dipilih di aplikasi catur.</p>
+</section>
+<section class="window" id="chess"><div class="winbar"><strong>♟ Catur Kustomku</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody">
+ <div class="row back"><button onclick="showHome()">← Kembali ke menu</button><span class="spacer"></span><span class="muted">Chess room</span></div>
+ <div class="chessroom"><div class="chessmain"><div class="chess-top"><b>♟ Catur Kustomku</b><label>Set bidak <select id="skin" onchange="drawChess()"><option value="classic">Klasik</option><option value="halloween">Halloween 🎃</option></select></label></div>
+ <div class="chess-player"><span class="avatar">♟</span><b>Hitam</b><span class="spacer"></span><span>—</span></div><div id="chessBoard"></div><div class="chess-player"><span class="avatar">♙</span><b>Putih</b><span class="spacer"></span><span>—</span></div>
+ <div class="row" style="margin-top:12px"><button onclick="resetChess()">⟲ Mulai ulang</button><button onclick="undoChess()">↶ Urungkan</button><span class="spacer"></span><b id="chessStatus">Putih jalan</b></div></div>
+ <aside class="chess-sidepanel"><div class="chess-tabs"><button class="active" onclick="chessTab('game',this)">Permainan</button><button onclick="chessTab('moves',this)">Langkah</button><button onclick="chessTab('settings',this)">Pengaturan</button></div><div class="chess-panel-content" id="chessPanel"><h3>Permainan baru</h3><p>Pilih bidak, lalu pilih kotak tujuan. Tampilan ini terinspirasi ruang bermain Chess.com.</p><div class="chess-actions"><button class="primary" onclick="resetChess()">Permainan baru</button><button onclick="undoChess()">Urungkan</button></div><hr><p><b>Mode:</b> Lokal · 2 pemain</p><p><b>Status:</b> <span id="chessStatusSide">Putih jalan</span></p></div></aside></div>
+ </div></section>
+<section class="window" id="calculator"><div class="winbar"><strong>Calculator</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody"><button class="back" onclick="showHome()">← Kembali ke menu</button><div class="calc-shell"><div class="calc-head"><h2 style="margin:0">Calculator</h2><div class="calc-modes"><button class="active" onclick="calcMode('standard',this)">Standard</button><button onclick="calcMode('scientific',this)">Scientific</button><button onclick="calcMode('graphing',this)">Graphing</button><button onclick="calcMode('programmer',this)">Programmer</button></div></div>
+ <div class="calc-view" id="calcStandard"><div class="calc standard"><div class="muted">Standard</div><div class="display" id="calcDisplay">0</div><div class="calcgrid">
+ <button onclick="calcClear()">CE</button><button onclick="calcBack()">⌫</button><button onclick="calcInput('%')">%</button><button class="op" onclick="calcInput('/')">÷</button><button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button class="op" onclick="calcInput('*')">×</button><button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button class="op" onclick="calcInput('-')">−</button><button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button class="op" onclick="calcInput('+')">+</button><button onclick="calcInput('±')">±</button><button onclick="calcInput('0')">0</button><button onclick="calcInput('.')">.</button><button class="eq" onclick="calcEquals()">=</button></div></div></div>
+ <div class="calc-view" id="calcScientific" hidden><div class="calc standard"><div class="muted">Scientific</div><div class="display" id="sciDisplay">0</div><div class="sci-grid"><button onclick="sciFn('sin')">sin</button><button onclick="sciFn('cos')">cos</button><button onclick="sciFn('tan')">tan</button><button onclick="sciFn('log')">log</button><button onclick="sciFn('ln')">ln</button><button onclick="sciFn('sqrt')">√</button><button onclick="sciFn('square')">x²</button><button onclick="sciFn('cube')">x³</button><button onclick="sciFn('factorial')">n!</button><button onclick="sciFn('pi')">π</button><button onclick="calcInput('(')">(</button><button onclick="calcInput(')')">)</button><button onclick="calcInput('^')">xʸ</button><button onclick="calcInput('/')">÷</button><button onclick="calcInput('*')">×</button></div><div class="calcgrid"><button onclick="calcClear()">CE</button><button onclick="calcBack()">⌫</button><button onclick="calcInput('7')">7</button><button onclick="calcInput('8')">8</button><button onclick="calcInput('9')">9</button><button onclick="calcInput('-')">−</button><button onclick="calcInput('4')">4</button><button onclick="calcInput('5')">5</button><button onclick="calcInput('6')">6</button><button onclick="calcInput('+')">+</button><button onclick="calcInput('1')">1</button><button onclick="calcInput('2')">2</button><button onclick="calcInput('3')">3</button><button class="eq" onclick="calcEquals()">=</button><button onclick="calcInput('0')">0</button><button onclick="calcInput('.')">.</button></div></div><p class="calc-note">Fungsi trigonometri menggunakan derajat.</p></div>
+ <div class="calc-view" id="calcGraphing" hidden><h3>Graphing calculator</h3><p class="muted">Masukkan fungsi y terhadap x. Contoh: x*x, sin(x), atau 2*x+1.</p><div class="graph-controls"><input id="graphExpr" value="x*x" aria-label="Fungsi grafik"><label>Rentang ± <input id="graphRange" type="number" value="10" min="1" max="100" style="width:75px"></label><button onclick="plotGraph()">Plot grafik</button></div><canvas id="graphCanvas" width="900" height="420"></canvas><p id="graphMessage" class="calc-note">Sumbu x dan y ditampilkan pada bidang koordinat.</p></div>
+ <div class="calc-view" id="calcProgrammer" hidden><div class="programmer"><h3>Programmer</h3><div class="base-tabs"><button class="active" onclick="setProgBase(10,this)">DEC</button><button onclick="setProgBase(16,this)">HEX</button><button onclick="setProgBase(8,this)">OCT</button><button onclick="setProgBase(2,this)">BIN</button></div><div class="prog-display" id="progDisplay">0</div><div class="base-values"><div><small>HEX</small><b id="progHex">0</b></div><div><small>DEC</small><b id="progDec">0</b></div><div><small>OCT</small><b id="progOct">0</b></div><div><small>BIN</small><b id="progBin">0</b></div></div><div class="prog-grid" id="progKeys"></div><p class="calc-note">Mode bilangan bulat 32-bit. Operasi bitwise tersedia.</p></div></div>
+ </div></div></section>
+<section class="window" id="paint"><div class="winbar"><strong>Paint Studio</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody"><button class="back" onclick="showHome()">← Kembali ke menu</button>
+ <div class="painttools"><label>Warna <input type="color" id="paintColor" value="#202020"></label><label>Ukuran <input type="range" id="paintSize" min="1" max="40" value="5"></label><button onclick="setEraser()">Penghapus</button><button onclick="clearPaint()">Bersihkan</button><button class="primary" onclick="savePaint()">Simpan gambar</button></div><canvas id="paintCanvas" width="1200" height="650"></canvas><p class="muted">Tips: gambar dengan mouse atau sentuhan. Simpan untuk mengunduh hasil sebagai PNG.</p></div></section>
+<section class="window" id="media"><div class="winbar"><strong>Films &amp; TV</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody"><button class="back" onclick="showHome()">← Kembali ke menu</button><div class="media"><div class="screen" id="videoScreen">Pilih file video dari perangkatmu untuk mulai menonton.</div><div class="playlist"><h3>Koleksi video</h3><input type="file" id="videoFile" accept="video/*"><p class="muted">File diputar langsung di browser dan tidak diunggah ke mana pun.</p></div></div></div></section>
+<section class="window" id="code"><div class="winbar"><strong>Codeblocks · Scratch-style editor</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody"><button class="back" onclick="showHome()">← Kembali ke menu</button><div class="scratch-app"><div class="scratch-top"><span class="scratch-logo">🟠 Codeblocks</span><span class="muted">Editor blok visual</span><div class="scratch-stagebar"><button onclick="clearBlocks()">Hapus</button><button class="primary" onclick="runBlocks()">▶ Jalankan</button><button onclick="stopBlocks()">■ Stop</button></div></div><div class="scratch-layout"><nav class="scratch-cats"><button class="scratch-cat active" style="background:#4c97ff" onclick="showBlockCategory('motion',this)">Gerakan</button><button class="scratch-cat" style="background:#9966ff" onclick="showBlockCategory('looks',this)">Tampilan</button><button class="scratch-cat" style="background:#d65cd6" onclick="showBlockCategory('sound',this)">Suara</button><button class="scratch-cat" style="background:#ffab19" onclick="showBlockCategory('events',this)">Kejadian</button><button class="scratch-cat" style="background:#ffbf00" onclick="showBlockCategory('control',this)">Kontrol</button><button class="scratch-cat" style="background:#4cbf56" onclick="showBlockCategory('sensing',this)">Sensor</button><button class="scratch-cat" style="background:#ff8c1a" onclick="showBlockCategory('operators',this)">Operator</button><button class="scratch-cat" style="background:#ff6680" onclick="showBlockCategory('variables',this)">Variabel</button></nav><div class="scratch-palette"><h3 id="paletteTitle">Blok Gerakan</h3><div id="scratchPalette"></div></div><div class="scratch-workspace"><div class="workspace-title">AREA KODE · Klik blok untuk menambahkannya</div><div class="scratch-stack" id="blockList">Tarik atau klik blok dari panel kiri untuk mulai membuat program.</div></div><div class="scratch-stage"><div><div class="workspace-title">PANGGUNG</div><div class="stage-screen"><div class="sprite-say" id="spriteSay"></div><div class="sprite" id="scratchSprite">🐱</div></div></div><div><b>Sprite 1</b><p class="scratch-caption">Kucing contoh · gunakan blok Gerakan dan Tampilan untuk mengubah sprite.</p><div class="stage-controls"><button onclick="resetSprite()">↺ Reset</button><button onclick="addBlock('katakan Halo!','looks')">💬 Halo!</button></div><div id="blockOutput" class="scratch-caption" style="margin-top:12px">Siap menjalankan program.</div></div></div></div></div></div></section>
+<section class="window" id="guide"><div class="winbar"><strong>Panduan Catur Kustomku</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody"><button class="back" onclick="showHome()">← Kembali ke menu</button><article class="guide"><h2>Panduan penggunaan</h2><p>Selamat datang! Pilih aplikasi dari menu utama untuk membukanya.</p><h3>♟ Catur Kustomku</h3><p>Buka aplikasi catur, pilih set bidak Klasik atau Halloween, lalu pilih bidak dan tujuan geraknya. Tombol Urungkan dan Mulai ulang tersedia di bawah papan.</p><h3>🧮 Calculator</h3><p>Gunakan tombol angka dan operator. Tekan = untuk menghitung, CE untuk menghapus, dan ⌫ untuk menghapus karakter terakhir.</p><h3>🎨 Paint Studio</h3><p>Pilih warna dan ukuran kuas, lalu gambar pada kanvas. Penghapus mengubah warna kuas menjadi putih. Simpan gambar untuk mengunduh PNG.</p><h3>🎬 Films &amp; TV</h3><p>Pilih file video dari perangkatmu. Video diputar secara lokal di browser.</p><h3>🧩 Codeblocks</h3><p>Klik blok untuk menambahkannya ke area program. Tekan Jalankan untuk melihat simulasi hasil perintah.</p><h3>🎃 Halloween Update</h3><p>Halloween Update mengganti tampilan bidak catur menjadi set bertema Halloween. Ini hanya perubahan tampilan, bukan aturan gerak.</p><p class="muted">Catatan: ini adalah versi awal satu file. Fitur khusus dari kode catur aslimu dapat dimasukkan setelah sumber aslinya tersedia.</p></article></div></section>
+</main><footer>Catur Kustomku • dibuat sebagai prototipe satu file HTML</footer>
+<script>
+const apps=['chess','calculator','paint','media','code','guide'];
+function openApp(id){document.getElementById('home').style.display='none';apps.forEach(a=>document.getElementById(a).classList.toggle('active',a===id));if(id==='paint')resizePaint()}
+function showHome(){apps.forEach(a=>document.getElementById(a).classList.remove('active'));document.getElementById('home').style.display='block'}
+document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
+// Calculator modes
+let expr='0';function showCalc(){document.getElementById('calcDisplay').textContent=expr;let sd=document.getElementById('sciDisplay');if(sd)sd.textContent=expr}
+function calcMode(mode,btn){['standard','scientific','graphing','programmer'].forEach(m=>document.getElementById('calc'+m[0].toUpperCase()+m.slice(1)).hidden=m!==mode);document.querySelectorAll('.calc-modes button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(mode==='graphing')plotGraph();if(mode==='programmer')renderProg()}
+function calcInput(x){if(x==='±'){expr=String(-Number(expr));showCalc();return}if(expr==='0'&&/[0-9.]/.test(x))expr=x;else expr+=x;showCalc()}
+function calcClear(){expr='0';showCalc()}function calcBack(){expr=expr.length>1?expr.slice(0,-1):'0';showCalc()}
+function safeCalc(input){if(!/^[0-9+\-*/%.()^ ]+$/.test(input))throw Error('Input tidak valid');let clean=input.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)').replace(/\^/g,'**');let result=Function('"use strict";return ('+clean+')')();if(!Number.isFinite(result))throw Error('Tidak terdefinisi');return result}
+function calcEquals(){try{expr=String(Number(safeCalc(expr).toFixed(10)))}catch(e){expr='Error'}showCalc()}
+function sciFn(fn){try{let x=Number(expr);let r=({sin:()=>Math.sin(x*Math.PI/180),cos:()=>Math.cos(x*Math.PI/180),tan:()=>Math.tan(x*Math.PI/180),log:()=>Math.log10(x),ln:()=>Math.log(x),sqrt:()=>Math.sqrt(x),square:()=>x*x,cube:()=>x*x*x,factorial:()=>{if(x<0||x>170||!Number.isInteger(x))throw 0;let n=1;for(let i=2;i<=x;i++)n*=i;return n},pi:()=>Math.PI})[fn]();if(!Number.isFinite(r))throw 0;expr=String(Number(r.toPrecision(11)));showCalc()}catch(e){expr='Error';showCalc()}}
+function plotGraph(){let c=document.getElementById('graphCanvas');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height,range=Math.max(1,Math.min(100,Number(document.getElementById('graphRange').value)||10)),ex=document.getElementById('graphExpr').value;ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#e6eaf0';ctx.lineWidth=1;for(let x=0;x<=w;x+=w/(range*2)){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=0;y<=h;y+=h/(range*2)){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}let X=x=>w/2+x*w/(2*range),Y=y=>h/2-y*h/(2*range);ctx.strokeStyle='#64748b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();try{if(!/^[x0-9+\-*/().%\s^a-zA-Z]+$/.test(ex))throw 0;ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();let started=false;for(let px=0;px<=w;px++){let x=(px-w/2)*2*range/w;let expr2=ex.replace(/\bsin\(/g,'Math.sin(').replace(/\bcos\(/g,'Math.cos(').replace(/\btan\(/g,'Math.tan(').replace(/\bsqrt\(/g,'Math.sqrt(').replace(/\babs\(/g,'Math.abs(').replace(/\bpi\b/g,'Math.PI').replace(/\^/g,'**');let y=Function('x','"use strict";return ('+expr2+')')(x);let py=Y(y);if(!Number.isFinite(py)||py< -2000||py>h+2000){started=false;continue}if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py)}ctx.stroke();document.getElementById('graphMessage').textContent='Grafik: y = '+ex}catch(e){document.getElementById('graphMessage').textContent='Ekspresi tidak valid. Contoh: x*x, sin(x), 2*x+1.'}}
+let progValue=0,progBase=10,progEntry='0';function setProgBase(base,btn){progBase=base;document.querySelectorAll('.base-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderProg()}
+function renderProg(){let d=document.getElementById('progDisplay');if(!d)return;d.textContent=progEntry.toUpperCase();document.getElementById('progHex').textContent=(progValue>>>0).toString(16).toUpperCase();document.getElementById('progDec').textContent=String(progValue);document.getElementById('progOct').textContent=(progValue>>>0).toString(8);document.getElementById('progBin').textContent=(progValue>>>0).toString(2);let keys=['A','B','C','D','E','F','⌫','CE','7','8','9','÷','4','5','6','×','1','2','3','−','0','+','OR','AND','XOR','NOT','<<','>>','='];let root=document.getElementById('progKeys');root.innerHTML='';keys.forEach(k=>{let b=document.createElement('button');b.textContent=k;let digit='0123456789ABCDEF'.indexOf(k);b.disabled=digit>=progBase&&digit>=0;b.onclick=()=>progKey(k);root.appendChild(b)})}
+function progKey(k){let digit='0123456789ABCDEF'.indexOf(k);if(k==='CE'){progEntry='0';progValue=0;window.progAwait=false}else if(k==='⌫'){progEntry=progEntry.length>1?progEntry.slice(0,-1):'0';progValue=parseInt(progEntry,progBase)||0}else if(k==='NOT'){progValue=~(parseInt(progEntry,progBase)||0);progEntry=(progValue>>>0).toString(progBase).toUpperCase()}else if(k==='='){if(window.progOp){let a=window.progLeft,b=parseInt(progEntry,progBase)||0;progValue=({'OR':()=>a|b,'AND':()=>a&b,'XOR':()=>a^b,'<<':()=>a<<b,'>>':()=>a>>b,'+':()=>a+b,'−':()=>a-b,'×':()=>Math.imul(a,b),'÷':()=>b?Math.trunc(a/b):0}[window.progOp]());progEntry=progValue.toString(progBase).toUpperCase();window.progOp=null;window.progAwait=false}}else if(['OR','AND','XOR','<<','>>','+','−','×','÷'].includes(k)){window.progLeft=parseInt(progEntry,progBase)||0;window.progOp=k;window.progAwait=true}else if(digit>=0&&digit<progBase){progEntry=window.progAwait? k : (progEntry==='0'?k:progEntry+k);window.progAwait=false;progValue=parseInt(progEntry,progBase)||0}renderProg()}
+// paint
+const canvas=document.getElementById('paintCanvas'),ctx=canvas.getContext('2d');let drawing=false,eraser=false,last=null;
+function resizePaint(){ctx.lineCap='round';ctx.lineJoin='round'}
+function point(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.strokeStyle=eraser?'#ffffff':document.getElementById('paintColor').value;ctx.lineWidth=Number(document.getElementById('paintSize').value);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});
+canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+function setEraser(){eraser=!eraser;alert(eraser?'Penghapus aktif':'Kuas aktif')}
+function clearPaint(){if(confirm('Bersihkan seluruh kanvas?'))ctx.clearRect(0,0,canvas.width,canvas.height)}
+function savePaint(){let a=document.createElement('a');a.download='paint-studio.png';a.href=canvas.toDataURL('image/png');a.click()}
+// media
+let videoUrl=null;document.getElementById('videoFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);document.getElementById('videoScreen').innerHTML='<video controls autoplay src="'+videoUrl+'"></video>'});
+// Scratch-style Codeblocks editor
+const scratchBlocks={motion:[['gerak 10 langkah','motion','move'],['putar 15 derajat','motion','turn'],['pergi ke tengah','motion','center'],['ubah x sebesar 10','motion','x']],looks:[['katakan Halo!','looks','say'],['pikirkan Hmm...','looks','think'],['ubah ukuran 10%','looks','size'],['ganti kostum','looks','costume']],sound:[['mainkan suara meong','sound','meow'],['hentikan semua suara','sound','mute']],events:[['ketika bendera diklik','events','start'],['ketika tombol spasi ditekan','events','space']],control:[['tunggu 1 detik','control','wait'],['ulangi 3 kali','control','repeat'],['selamanya','control','forever']],sensing:[['tanyakan Siapa namamu?','sensing','ask'],['sentuh tepi?','sensing','edge']],operators:[['acak 1 sampai 10','operators','random'],['gabungkan Halo dan dunia','operators','join']],variables:[['ubah skor sebesar 1','variables','score'],['atur skor menjadi 0','variables','zero']]};
+const blockColors={motion:'#4c97ff',looks:'#9966ff',sound:'#cf63cf',events:'#ffbf00',control:'#ffab19',sensing:'#4cbf56',operators:'#59c059',variables:'#ff8c1a'};let blocks=[],blockRun=false,spriteX=50,spriteY=50;
+function showBlockCategory(cat,btn){document.querySelectorAll('.scratch-cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('paletteTitle').textContent='Blok '+({motion:'Gerakan',looks:'Tampilan',sound:'Suara',events:'Kejadian',control:'Kontrol',sensing:'Sensor',operators:'Operator',variables:'Variabel'}[cat]);let root=document.getElementById('scratchPalette');root.innerHTML='';scratchBlocks[cat].forEach(([label,type,action])=>{let b=document.createElement('button');b.className='scratch-block';b.style.background=blockColors[type];b.textContent=label;b.draggable=true;b.onclick=()=>addBlock(label,type,action);b.ondragstart=e=>e.dataTransfer.setData('text/plain',JSON.stringify({label,type,action}));root.appendChild(b)})}
+function addBlock(label,type,action){blocks.push({label,type,action});renderBlocks()}
+function renderBlocks(){let el=document.getElementById('blockList');el.innerHTML='';if(!blocks.length){el.textContent='Tarik atau klik blok dari panel kiri untuk mulai membuat program.';return}blocks.forEach((b,i)=>{let d=document.createElement('div');d.className='scratch-placed';d.style.background=blockColors[b.type]||'#4c97ff';d.textContent=(i+1)+'. '+b.label;let x=document.createElement('button');x.textContent='×';x.title='Hapus blok';x.onclick=()=>{blocks.splice(i,1);renderBlocks()};d.appendChild(x);el.appendChild(d)})}
+function clearBlocks(){blocks=[];renderBlocks();document.getElementById('blockOutput').textContent='Program dihapus.';resetSprite()}
+function resetSprite(){spriteX=50;spriteY=50;let s=document.getElementById('scratchSprite');s.style.left='50%';s.style.top='50%';s.style.transform='translate(-50%,-50%)';document.getElementById('spriteSay').style.display='none'}
+function stopBlocks(){blockRun=false;document.getElementById('blockOutput').textContent='Program dihentikan.'}
+async function runBlocks(){blockRun=true;resetSprite();let out=[];for(let b of blocks){if(!blockRun)break;out.push('▶ '+b.label);document.getElementById('blockOutput').textContent=out.join('\n');let s=document.getElementById('scratchSprite'),say=document.getElementById('spriteSay');if(b.action==='move'){spriteX=Math.max(8,Math.min(92,spriteX+10));s.style.left=spriteX+'%'}if(b.action==='turn')s.style.transform+=' rotate(15deg)';if(b.action==='center')resetSprite();if(b.action==='say'||b.action==='think'){say.textContent=b.label.replace('katakan ','').replace('pikirkan ','');say.style.display='block'}if(b.action==='size')s.style.fontSize=(parseInt(getComputedStyle(s).fontSize)+5)+'px';if(b.action==='costume')s.textContent=s.textContent==='🐱'?'🐸':'🐱';if(b.action==='meow'){say.textContent='Meow!';say.style.display='block'}if(b.action==='wait')await new Promise(r=>setTimeout(r,1000));if(b.action==='repeat'){for(let j=0;j<2;j++){spriteX=Math.min(92,spriteX+6);s.style.left=spriteX+'%';await new Promise(r=>setTimeout(r,180))}}if(b.action==='forever'){document.getElementById('blockOutput').textContent+='\nLoop dibatasi untuk demo.'}if(b.action==='random'){spriteX=20+Math.random()*60;s.style.left=spriteX+'%'}if(b.action==='zero'||b.action==='score')say.textContent=b.action==='zero'?'Skor: 0':'Skor bertambah';if(b.action==='ask')say.textContent='Siapa namamu?';if(b.action==='edge')say.textContent='Pengecekan tepi (demo)';if(b.action==='join')say.textContent='Halo dunia';if(b.action==='space'||b.action==='start')say.textContent='Bendera hijau!';if(b.action==='mute')say.textContent='Suara dihentikan';await new Promise(r=>setTimeout(r,220))}if(blockRun)document.getElementById('blockOutput').textContent=out.length?'Selesai! '+out.length+' blok dijalankan.':'Tambahkan blok terlebih dahulu.';blockRun=false}
+const scratchStack=document.getElementById('blockList');scratchStack.addEventListener('dragover',e=>e.preventDefault());scratchStack.addEventListener('drop',e=>{e.preventDefault();try{let b=JSON.parse(e.dataTransfer.getData('text/plain'));addBlock(b.label,b.type,b.action)}catch(_){}});showBlockCategory('motion',document.querySelector('.scratch-cat'));
+// Chess starter: basic legal movement (not a complete tournament rules engine)
+const initial=['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
+let board=[],turn='w',selected=-1,history=[],moves=[];
+const glyphs={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+const halloween={K:'🎃',Q:'🧙',R:'🪦',B:'🕯️',N:'🦇',P:'👻',k:'🎃',q:'🧙',r:'🪦',b:'🕯️',n:'🦇',p:'👻'};
+function resetChess(){board=initial.join('').split('');turn='w';selected=-1;history=[];moves=[];drawChess()}
+function classicPieceSvg(piece){
+ const white=piece===piece.toUpperCase(), k=piece.toLowerCase();
+ const shapes={
+ p:'<path d="M27 82 Q20 78 25 72 L34 68 L36 59 Q26 53 28 42 Q30 31 41 29 Q52 31 54 42 Q56 53 46 59 L49 68 L59 72 Q64 78 57 82Z"/><circle cx="42" cy="20" r="10"/>',
+ r:'<path d="M22 82 Q17 78 23 72 L29 69 L29 39 L23 39 L23 25 L33 25 L33 33 L40 33 L40 25 L49 25 L49 33 L56 33 L56 25 L65 25 L65 39 L59 39 L59 69 L65 72 Q70 78 64 82Z"/><path d="M34 43 H54 V66 H34Z"/>',
+ n:'<path d="M20 82 Q17 77 24 71 L32 68 Q29 58 33 49 Q36 41 45 35 L43 27 L54 31 L61 42 L70 48 L65 55 L57 54 Q54 64 60 70 L67 73 Q72 78 65 82Z"/><path d="M48 38 L54 43 L47 44Z"/>',
+ b:'<path d="M22 82 Q17 78 24 72 L33 68 L36 58 Q27 51 30 40 Q32 31 42 26 Q52 31 54 40 Q57 51 47 58 L51 68 L60 72 Q67 78 61 82Z"/><path d="M42 19 L46 27 L42 34 L38 27Z"/><path d="M37 42 L47 50"/>',
+ q:'<path d="M20 82 Q16 78 23 72 L31 69 L34 58 L29 42 L36 47 L42 34 L48 47 L56 42 L51 58 L54 69 L62 72 Q68 78 63 82Z"/><circle cx="29" cy="31" r="5"/><circle cx="42" cy="23" r="5"/><circle cx="55" cy="31" r="5"/>',
+ k:'<path d="M21 82 Q17 78 24 72 L32 69 L35 57 L29 43 L38 47 L42 34 L46 47 L55 43 L49 57 L52 69 L61 72 Q67 78 63 82Z"/><path d="M42 8 V27 M33 17.5 H51" stroke-width="5" stroke-linecap="round" fill="none"/>'
+ };
+ const fill=white?'#faf9f2':'#24262b', stroke=white?'#555b60':'#f0f0e9';
+ return `<svg viewBox="0 0 84 90" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${shapes[k]}<path d="M18 84 Q42 88 66 84" fill="none" stroke-width="3"/></g></svg>`;
 }
-function swTab(t) { document.getElementById('pane-prof').style.display=t==='prof'?'flex':'none'; document.getElementById('pane-game').style.display=t==='game'?'flex':'none'; document.getElementById('tab-prof').style.background=t==='prof'?'var(--card)':'transparent'; document.getElementById('tab-game').style.background=t==='game'?'var(--card)':'transparent'; }
-function upAv(inp) { const f=inp.files[0]; if(!f)return; const r=new FileReader(); r.onload=e=>setAv(e.target.result); r.readAsDataURL(f); }
-function initProf() { const n=localStorage.getItem('ck_n')||'Pemain',a=localStorage.getItem('ck_a')||'\uD83D\uDC51'; document.getElementById('pname').textContent=n; document.getElementById('inpname').value=n; setAv(a); document.getElementById('scnt').textContent=+(localStorage.getItem('ck_s')||1); }
-function svProf() { const v=document.getElementById('inpname').value.trim()||'Pemain'; localStorage.setItem('ck_n',v); document.getElementById('pname').textContent=v; }
-function setAv(v) { localStorage.setItem('ck_a',v||''); const im=document.getElementById('avimg'),fb=document.getElementById('avfb'),pi=document.getElementById('prev-avimg'),pf=document.getElementById('prev-avfb'); if(v&&v.startsWith('data:image')){im.src=v;im.style.display='block';fb.style.display='none';if(pi){pi.src=v;pi.style.display='block';pf.style.display='none';}}else{im.style.display='none';fb.style.display='flex';if(pi){pi.style.display='none';pf.style.display='block';}} }
-function setTh(v,el) { document.body.className=v; document.querySelectorAll('#m-set .opt').forEach(o=>o.classList.remove('s')); el.classList.add('s'); }
-function selM(m) { gm=m; document.querySelectorAll('.mbtn').forEach(b=>b.classList.toggle('act',b.dataset.m===m)); document.getElementById('stxt').textContent={ai:'MAIN BERSAMA AI',pvp:'MAIN 2 ORANG',coach:'MAIN MODE COACH'}[m]; }
-function rBad() { document.getElementById('bgrid').innerHTML=BD.map(b=>'<div class="bitem"><div class="bbox '+(unl.includes(b.id)?'':'lock')+'" style="background:'+b.c+'">'+b.i+'</div><span>'+b.n+'</span></div>').join(''); }
-
-function svgP(p) {
-  const f=p.c==='w'?'#f8fafc':'#1e293b', s=p.c==='w'?'#0f172a':'#020617', g=p.c==='w'?'#f97316':'#facc15';
-  if(p.t==='T') return '<svg viewBox="0 0 64 64" width="42" height="42"><path d="M30,14 Q32,7 37,9 L35,16 Z" fill="#15803d" stroke="'+s+'" stroke-width="2"/><ellipse cx="32" cy="37" rx="22" ry="19" fill="'+f+'" stroke="'+s+'" stroke-width="2.5"/><ellipse cx="32" cy="37" rx="13" ry="19" fill="none" stroke="'+s+'" stroke-width="1.8"/><polygon points="21,32 26,25 29,32" fill="'+g+'"/><polygon points="43,32 38,25 35,32" fill="'+g+'"/><polygon points="19,41 24,47 28,43 32,48 36,43 40,47 45,41 40,43 36,40 32,43 28,40 24,43" fill="'+g+'"/></svg>';
-  if(p.t==='P') return '<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.4"><circle cx="32" cy="14" r="9"/><circle cx="32" cy="14" r="5" fill="none"/><polygon points="20,56 26,24 38,24 44,56"/><polygon points="32,33 27,46 32,42 37,46"/><path d="M25,27 Q14,26 10,36 L14,41 Q18,33 24,33 Z"/><path d="M39,27 Q50,26 54,36 L50,41 Q46,33 40,33 Z"/><rect x="13" y="16" width="5" height="9" rx="2.5"/><rect x="46" y="16" width="5" height="9" rx="2.5"/></svg>';
-  if(p.t==='R') { const o=(sel&&brd[sel.r][sel.c]===p)||(lm&&brd[lm.tr][lm.tc]===p); return o?'<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.2"><circle cx="32" cy="10" r="6"/><polygon points="18,17 46,17 49,22 15,22"/><rect x="19" y="22" width="26" height="28"/><line x1="26" y1="22" x2="26" y2="50"/><line x1="32" y1="22" x2="32" y2="50"/><line x1="38" y1="22" x2="38" y2="50"/><polygon points="15,50 49,50 46,56 18,56"/></svg>':'<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.2"><circle cx="32" cy="31" r="6"/><polygon points="18,38 46,38 49,43 15,43"/><rect x="18" y="43" width="28" height="7"/><polygon points="15,50 49,50 46,56 18,56"/></svg>'; }
-  if(p.t==='N') return '<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.3"><polygon points="26,20 10,12 22,19 10,24 25,25"/><polygon points="24,22 31,20 36,30 44,34 44,50 22,50 22,32 26,28"/><circle cx="33" cy="40" r="5" fill="'+f+'"/><rect x="20" y="50" width="26" height="6"/></svg>';
-  if(p.t==='B') return '<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.4"><polygon points="32,8 14,26 50,26"/><polygon points="20,26 44,26 39,45 25,45"/><rect x="29" y="34" width="6" height="10"/><polygon points="23,49 41,49 45,57 19,57"/></svg>';
-  if(p.t==='Q') return '<svg viewBox="0 0 64 64" width="42" height="42" fill="'+f+'" stroke="'+s+'" stroke-width="2.3"><path d="M22,12 Q32,7 42,12 L42,20 Q32,22 22,20 Z"/><polygon points="22,20 42,20 32,36"/><path d="M18,36 L44,36 Q52,41 48,46 L24,46 Z"/><circle cx="29" cy="41" r="3.5" fill="#fff"/><circle cx="30.5" cy="41" r="1.8" fill="#ef4444" stroke="none"/><polygon points="14,52 38,54 44,58 10,55"/></svg>';
-  const hp=p.hp!==undefined?p.hp:5, orbs=new Array(new Array(10,34),new Array(14,14),new Array(32,7),new Array(50,14),new Array(54,34)).map((pt,i)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="4.5" fill="'+(i<hp?'#ef4444':'none')+'" stroke="'+s+'" stroke-width="2"/>').join('');
-  return '<svg viewBox="0 0 64 64" width="44" height="44">'+orbs+'<polygon points="16,46 48,46 43,56 21,56" fill="'+f+'" stroke="'+s+'" stroke-width="2.5"/><path d="M18,46 Q18,28 32,28 Q46,28 46,46 Z" fill="'+f+'" stroke="'+s+'" stroke-width="2.5"/><circle cx="32" cy="24" r="9" fill="'+f+'" stroke="'+s+'" stroke-width="2.5"/><path d="M29,18 L29,25 L35,25 L35,18" fill="none" stroke="'+s+'" stroke-width="2"/><polygon points="14,14 23,16 21,25 12,23" fill="'+f+'" stroke="'+s+'" stroke-width="2"/><polygon points="50,14 41,16 43,25 52,23" fill="'+f+'" stroke="'+s+'" stroke-width="2"/></svg>';
-}
-function start(){document.getElementById('lobby').style.display='none';document.getElementById('arena').style.display='flex';reset();}
-function back(){document.getElementById('arena').style.display='none';document.getElementById('lobby').style.display='flex';}
-function flip(){flp=!flp;draw();}
-function tog3D(){is3d=!is3d;document.getElementById('brd').classList.toggle('mode3d',is3d);document.getElementById('b3d').classList.toggle('b3d',is3d);}
-function rot3D(d){rz+=d;document.getElementById('brd').style.setProperty('--rz',rz+'deg');}
-
-function reset(){
-  brd=Array.from({length:8},()=>Array(8).fill(null)); const bk=new Array('R','N','B','Q','K','B','N','R');
-  for(let c=0;c<8;c++){brd[0][c]={t:bk[c],c:'b',hp:5};brd[1][c]={t:'P',c:'b'};brd[6][c]={t:'P',c:'w'};brd[7][c]={t:bk[c],c:'w',hp:5};}
-  new Array(1,3,4,6).forEach(c=>{brd[2][c]={t:'T',c:'b'};brd[5][c]={t:'T',c:'w'};});
-  trn='w';sel=null;vms=new Array();hist=new Array();snaps=new Array();lm=null;over=0;rMov();draw();
-}
-const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
-function movesOf(r,c){
-  const p=brd[r][c]; if(!p)return new Array(); const ms=new Array(), d=p.c==='w'?-1:1;
-  const sl=(ds,mx=7,pr=0)=>ds.forEach(dir=>{let jp=0;for(let s=1;s<=mx;s++){const nr=r+dir[0]*s,nc=c+dir[1]*s;if(!inB(nr,nc))break;const t=brd[nr][nc];if(!t)ms.push({r:nr,c:nc});else{if(t.c!==p.c)ms.push({r:nr,c:nc});if(pr&&!jp){jp=1;continue;}break;}}});
-  const o=new Array(new Array(1,0),new Array(-1,0),new Array(0,1),new Array(0,-1)), dg=new Array(new Array(1,1),new Array(1,-1),new Array(-1,1),new Array(-1,-1)), a=o.concat(dg);
-  if(p.t==='P'){if(inB(r+d,c)&&!brd[r+d][c]){ms.push({r:r+d,c});if(r===(p.c==='w'?6:1)&&!brd[r+d*2][c])ms.push({r:r+d*2,c});}new Array(-1,1).forEach(dc=>{if(inB(r+d,c+dc)&&brd[r+d][c+dc]&&brd[r+d][c+dc].c!==p.c)ms.push({r:r+d,c:c+dc});});}
-  else if(p.t==='R')sl(o); else if(p.t==='B')sl(dg); else if(p.t==='Q')sl(a); else if(p.t==='K')sl(a,1);
-  else if(p.t==='N')new Array(new Array(2,1),new Array(2,-1),new Array(-2,1),new Array(-2,-1),new Array(1,2),new Array(1,-2),new Array(-1,2),new Array(-1,-2)).forEach(j=>{const nr=r+j[0],nc=c+j[1];if(inB(nr,nc)&&(!brd[nr][nc]||brd[nr][nc].c!==p.c))ms.push({r:nr,c:nc});});
-  else if(p.t==='T')sl(a,3,1); return ms;
-}
-function isKingInCheck(col,b){
-  let kr=-1,kc=-1; for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]&&b[r][c].t==='K'&&b[r][c].c===col){kr=r;kc=c;}
-  if(kr<0)return{check:1,byTreepot:0}; const o=brd; brd=b; let c0=0,t0=0;
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(b[r][c]&&b[r][c].c!==col&&movesOf(r,c).some(m=>m.r===kr&&m.c===kc)){c0=1;if(b[r][c].t==='T')t0=1;}
-  brd=o; return{check:c0,byTreepot:t0};
-}
-function draw(){
-  const el=document.getElementById('brd'); el.innerHTML='';
-  for(let i=0;i<8;i++)for(let j=0;j<8;j++){
-    const r=flp?7-i:i,c=flp?7-j:j,sq=document.createElement('div');
-    sq.className='sq '+((r+c)%2===0?'lt':'dk')+(sel&&sel.r===r&&sel.c===c?' sel':'')+(lm&&((lm.fr===r&&lm.fc===c)||(lm.tr===r&&lm.tc===c))?' lm':'')+(vms.some(m=>m.r===r&&m.c===c)?(brd[r][c]?' vc':' vm'):'');
-    if(brd[r][c])sq.innerHTML='<div class="pw">'+svgP(brd[r][c])+'</div>';
-    sq.onclick=()=>clk(r,c); el.appendChild(sq);
-  }
-}
-function clk(r,c){
-  if(over||(gm!=='pvp'&&trn==='b'))return;
-  if(sel&&vms.some(m=>m.r===r&&m.c===c)){go(sel.r,sel.c,r,c);return;}
-  const p=brd[r][c]; if(p&&p.c===trn){sel={r,c};vms=movesOf(r,c).filter(m=>{const cp=brd.map(rw=>rw.map(x=>x?{...x}:null));cp[m.r][m.c]=cp[r][c];cp[r][c]=null;return!isKingInCheck(trn,cp).check;});}else{sel=null;vms=new Array();} draw();
-}
-function go(fr,fc,tr,tc){
-  snaps.push(JSON.stringify({brd,trn,hist,lm})); const mv=brd[fr][fc],cp=brd[tr][tc]; brd[tr][tc]=mv; brd[fr][fc]=null;
-  if(mv.t==='P'&&(tr===0||tr===7))mv.t='Q';
-  const b=BD[Math.floor(Math.random()*BD.length)]; if(trn==='w'&&!unl.includes(b.id)){unl.push(b.id);localStorage.setItem('ck_b',JSON.stringify(unl));rBad();}
-  const nt=(mv.t==='P'?'':mv.t)+(cp?'x':'')+'abcdefgh'[tc]+(8-tr); hist.push({nt,b}); lm={fr,fc,tr,tc}; sel=null; vms=new Array(); rMov(); draw();
-  const opp=trn==='w'?'b':'w',st=isKingInCheck(opp,brd); let ok=null; for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(brd[r][c]&&brd[r][c].t==='K'&&brd[r][c].c===opp)ok=brd[r][c];
-  if(st.check&&ok){ok.hp=Math.max(0,(ok.hp!==undefined?ok.hp:5)-1);draw();if(ok.hp<=0){over=1;document.getElementById('got').textContent=st.byTreepot?'SKAKMAT TREEPOT!':'SKAKMAT!';om('m-go');return;}document.getElementById('ban').innerHTML='<b style="color:#ef4444">SKAK! Nyawa Raja: '+ok.hp+'/5</b>';}
-  trn=opp; document.getElementById('tlbl').textContent='Giliran: '+(trn==='w'?'Putih':'Hitam');
-  if(gm!=='pvp'&&trn==='b'&&!over)setTimeout(()=>{const lg=new Array();for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(brd[r][c]&&brd[r][c].c==='b')movesOf(r,c).forEach(m=>{const cp=brd.map(rw=>rw.map(x=>x?{...x}:null));cp[m.r][m.c]=cp[r][c];cp[r][c]=null;if(!isKingInCheck('b',cp).check)lg.push({fr:r,fc:c,tr:m.r,tc:m.c});});if(lg.length){const pk=lg[Math.floor(Math.random()*lg.length)];go(pk.fr,pk.fc,pk.tr,pk.tc);}},300);
-}
-function rMov(){const l=document.getElementById('mlist');l.innerHTML='';for(let i=0;i<hist.length;i+=2)l.innerHTML+='<div class="mrow"><span>'+(i/2+1)+'.</span><span>'+hist[i].nt+'</span><span>'+(hist[i+1]?hist[i+1].nt:'')+'</span></div>';}
-function undo(){if(!snaps.length||over)return;const s=JSON.parse(snaps.pop());brd=s.brd;trn=s.trn;hist=s.hist;lm=s.lm;sel=null;vms=new Array();rMov();draw();}
-function resign(){over=1;document.getElementById('got').textContent='MENYERAH!';om('m-go');}
-let cVal='0',cHist=new Array(),cBase=10,gZoom=25,gAT=null,gAC=null;
-function setCT(t,el){
-  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('b3d'));if(el)el.classList.add('b3d');
-  document.getElementById('calc-title').innerHTML='&#9776; '+{std:'Standard',sci:'Scientific',grp:'Graphing',prg:'Programmer'}[t];
-  const bd=document.getElementById('calc-body'),hs='<div style="width:220px;background:#181818;border-left:1px solid #2b2b2b;padding:12px"><b style="font-size:13px;border-bottom:2px solid #facc15">History</b><div id="chist-list" style="margin-top:8px;font-size:12px;color:#94a3b8">'+(cHist.length?cHist.join(''):'There\'s no history yet.')+'</div></div>';
-  if(t==='std'||t==='sci'){
-    const ks=t==='std'?new Array('%','CE','C','DEL','1/x','x2','sqrt','/','7','8','9','*','4','5','6','-','1','2','3','+','+/-','0','.','='):new Array('pi','e','C','DEL','x2','1/x','abs','mod','sqrt','/','pow','7','8','9','*','10x','4','5','6','-','log','1','2','3','+','ln','+/-','0','.','=');
-    bd.innerHTML='<div style="flex:1;display:flex;flex-direction:column;padding:12px"><div id="cdisp" style="font-size:42px;font-weight:700;text-align:right;padding:12px">'+cVal+'</div><div style="flex:1;display:grid;grid-template-columns:repeat('+(t==='std'?4:5)+',1fr);gap:4px">'+ks.map(k=>'<button onclick="cAct(\''+k+'\')" style="border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;'+(k==='='?'background:#facc15;color:#111':'background:#2b2b2b;color:#fff')+'">'+k+'</button>').join('')+'</div></div>'+hs;
-  } else if(t==='grp'){
-    bd.innerHTML='<div style="flex:1;position:relative;background:#fff"><canvas id="gcanv" width="620" height="490" style="width:100%;height:100%"></canvas><div style="position:absolute;right:10px;bottom:10px"><button class="bsm" onclick="gZoom+=5;drawG()">+</button><button class="bsm" onclick="gZoom=Math.max(10,gZoom-5);drawG()">-</button></div></div><div style="width:260px;padding:12px"><input id="gfn" class="inp" value="Math.sin(x)*3" oninput="drawG()"></div>';
-    setTimeout(drawG,40);
-  } else {
-    const pks=new Array('A','<<','>>','C','DEL','B','7','8','9','/','D','4','5','6','*','E','1','2','3','-','F','0','+','=');
-    const bs=new Array(new Array(16,'HEX'),new Array(10,'DEC'),new Array(8,'OCT'),new Array(2,'BIN'));
-    bd.innerHTML='<div style="flex:1;display:flex;flex-direction:column;padding:12px"><div id="cdisp" style="font-size:36px;font-weight:700;text-align:right">'+cVal+'</div><div style="font-family:monospace;font-size:12px;margin:6px 0">'+bs.map(b=>'<div onclick="cBase='+b[0]+';setCT(\'prg\')" style="cursor:pointer">'+b[1]+': <b id="b-'+b[0]+'">0</b></div>').join('')+'</div><div style="flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px">'+pks.map(k=>'<button onclick="pAct(\''+k+'\')" style="border:none;border-radius:6px;background:#2b2b2b;color:#fff;cursor:pointer">'+k+'</button>').join('')+'</div></div>';
-    updB();
-  }
-}
-function updB(){const n=parseInt(cVal,cBase)||0;new Array(16,10,8,2).forEach(b=>{const e=document.getElementById('b-'+b);if(e)e.textContent=(n>>>0).toString(b).toUpperCase();});}
-function pAct(k){if(k==='C')cVal='0';else if(k==='DEL')cVal=cVal.slice(0,-1)||'0';else if(k==='=')try{cVal=Math.floor(eval(cVal)).toString(cBase).toUpperCase();}catch(e){cVal='0';}else cVal=cVal==='0'?k:cVal+k;document.getElementById('cdisp').textContent=cVal;updB();}
-function cAct(k){const n=parseFloat(cVal)||0;if(k==='C'||k==='CE')cVal='0';else if(k==='DEL')cVal=cVal.slice(0,-1)||'0';else if(k==='1/x')cVal=String(1/n);else if(k==='x2')cVal=String(n*n);else if(k==='sqrt')cVal=String(Math.sqrt(n));else if(k==='pi')cVal=String(Math.PI);else if(k==='e')cVal=String(Math.E);else if(k==='log')cVal=String(Math.log10(n));else if(k==='ln')cVal=String(Math.log(n));else if(k==='10x')cVal=String(10**n);else if(k==='+/-')cVal=String(-n);else if(k==='pow')cVal+='**';else if(k==='mod')cVal+='%';else if(k==='=')try{const r=String(eval(cVal));cHist.unshift('<div>'+cVal+' = <b>'+r+'</b></div>');cVal=r;}catch(e){cVal='Error';}else cVal=(cVal==='0'||cVal==='Error')?k:cVal+k;document.getElementById('cdisp').textContent=cVal;const hl=document.getElementById('chist-list');if(hl&&cHist.length)hl.innerHTML=cHist.join('');}
-function drawG(){const cv=document.getElementById('gcanv');if(!cv)return;const ctx=cv.getContext('2d'),w=cv.width,h=cv.height,fn=document.getElementById('gfn').value;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#334155';ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.stroke();ctx.strokeStyle='#2563eb';ctx.lineWidth=2.5;ctx.beginPath();for(let px=0;px<w;px++){const x=(px-w/2)/gZoom;try{const y=eval(fn);px===0?ctx.moveTo(px,h/2-y*gZoom):ctx.lineTo(px,h/2-y*gZoom);}catch(e){}}ctx.stroke();}
-function togGA(){const btn=document.getElementById('bgm-btn');if(gAT){clearInterval(gAT);gAT=null;btn.innerHTML='&#127925; Nada Grafik: OFF';btn.classList.remove('b3d');drawG();return;}if(!document.getElementById('gcanv')){openApp('calc');setCT('grp',document.querySelector('.ctab[data-t="grp"]'));}if(!gAC)gAC=new(window.AudioContext||window.webkitAudioContext)();btn.innerHTML='&#128266; Nada Grafik: ON';btn.classList.add('b3d');let px=0;gAT=setInterval(()=>{const cv=document.getElementById('gcanv');if(!cv)return;const ctx=cv.getContext('2d'),w=cv.width,h=cv.height,fn=document.getElementById('gfn').value;drawG();ctx.strokeStyle='#ef4444';ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();const x=(px-w/2)/gZoom;try{const y=eval(fn);if(isFinite(y)){const o=gAC.createOscillator(),g=gAC.createGain();o.type='triangle';o.frequency.value=Math.max(110,Math.min(1200,440+y*55));g.gain.setValueAtTime(0.65,gAC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,gAC.currentTime+0.08);o.connect(g);g.connect(gAC.destination);o.start();o.stop(gAC.currentTime+0.08);}}catch(e){}px=(px+8)%w;},65);}
-let pIn=0,pDr=0,pTl='marker',pCl='#ec1c24',pSz=10,pSh='rect',pSn=new Array(),pX=0,pY=0,pBaseImg=null;
-function floodFill(ctx,sx,sy,hex){const w=ctx.canvas.width,h=ctx.canvas.height,x0=Math.floor(sx),y0=Math.floor(sy);if(x0<0||x0>=w||y0<0||y0>=h)return;const img=ctx.getImageData(0,0,w,h),d=img.data,i0=(y0*w+x0)*4,sr=d[i0],sg=d[i0+1],sb=d[i0+2];const fr=parseInt(hex.slice(1,3),16),fg=parseInt(hex.slice(3,5),16),fb=parseInt(hex.slice(5,7),16);if(Math.abs(sr-fr)<10&&Math.abs(sg-fg)<10&&Math.abs(sb-fb)<10)return;const vis=new Uint8Array(w*h),st=new Array(new Array(x0,y0));while(st.length){const pt=st.pop(),x=pt[0],y=pt[1];if(x<0||x>=w||y<0||y>=h)continue;const idx=y*w+x;if(vis[idx])continue;const p=idx*4;if(Math.abs(d[p]-sr)>35||Math.abs(d[p+1]-sg)>35||Math.abs(d[p+2]-sb)>35)continue;vis[idx]=1;d[p]=fr;d[p+1]=fg;d[p+2]=fb;d[p+3]=255;st.push(new Array(x+1,y),new Array(x-1,y),new Array(x,y+1),new Array(x,y-1));}ctx.putImageData(img,0,0);}
-function strokeTex(ctx,x1,y1,x2,y2){const dist=Math.max(1,Math.hypot(x2-x1,y2-y1));ctx.fillStyle=pCl;ctx.strokeStyle=pCl;if(pTl==='pixel'){for(let i=0;i<=dist;i++){const t=i/dist;ctx.fillRect(Math.round((x1+(x2-x1)*t)/pSz)*pSz,Math.round((y1+(y2-y1)*t)/pSz)*pSz,pSz,pSz);}}else if(pTl==='calli'){for(let i=0;i<=dist;i+=1.5){const t=i/dist,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;ctx.beginPath();ctx.moveTo(x-pSz*0.6,y+pSz*0.2);ctx.lineTo(x+pSz*0.6,y-pSz*0.2);ctx.lineWidth=2.5;ctx.stroke();}}else if(pTl==='crayon'){for(let i=0;i<=dist;i+=2){const t=i/dist,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;for(let k=0;k<pSz*1.5;k++)if(Math.random()>0.45)ctx.fillRect(x+(Math.random()-0.5)*pSz,y+(Math.random()-0.5)*pSz,1.8,1.8);}}else if(pTl==='spray'||pTl==='water'){ctx.save();ctx.globalAlpha=pTl==='spray'?0.08:0.06;for(let i=0;i<=dist;i+=3){const t=i/dist,x=x1+(x2-x1)*t,y=y1+(y2-y1)*t,g=ctx.createRadialGradient(x,y,0,x,y,pSz);g.addColorStop(0,pCl);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,pSz,0,Math.PI*2);ctx.fill();}ctx.restore();}else{ctx.lineWidth=pSz;ctx.lineCap='round';ctx.strokeStyle=pTl==='eraser'?'#ffffff':pCl;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}}
-function drawShapeNow(ctx,x1,y1,x2,y2){ctx.fillStyle=pCl;ctx.strokeStyle='#0f172a';ctx.lineWidth=2;const w=x2-x1,h=y2-y1;if(pTl==='3d'){ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=14;ctx.shadowOffsetX=6;ctx.shadowOffsetY=8;}ctx.beginPath();if(pSh==='circle')ctx.arc(x1+w/2,y1+h/2,Math.hypot(w,h)/2,0,Math.PI*2);else if(pSh==='tri'){ctx.moveTo(x1+w/2,y1);ctx.lineTo(x2,y2);ctx.lineTo(x1,y2);ctx.closePath();}else if(pSh==='line'){ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.shadowBlur=0;return;}else ctx.rect(x1,y1,w,h);ctx.fill();ctx.stroke();ctx.shadowBlur=0;}
-function initP(){const cv=document.getElementById('pcanv'),ctx=cv.getContext('2d');if(!pIn){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);pSn.push(cv.toDataURL());cv.onpointerdown=e=>{if(e.button!==0)return;const r=cv.getBoundingClientRect();pX=(e.clientX-r.left)*(cv.width/r.width);pY=(e.clientY-r.top)*(cv.height/r.height);if(pTl==='fill'){floodFill(ctx,pX,pY,pCl);pSn.push(cv.toDataURL());return;}if(pTl==='txt'){ctx.fillStyle=pCl;ctx.font='bold '+pSz+'px Segoe UI';ctx.fillText(document.getElementById('ptx')?.value||'Paint 3D',pX,pY);pSn.push(cv.toDataURL());return;}if(pTl==='stk'){ctx.font=(pSz+24)+'px Segoe UI';ctx.fillText(pSh,pX-15,pY+15);pSn.push(cv.toDataURL());return;}pDr=1;if(pTl==='2d'||pTl==='3d'){pBaseImg=new Image();pBaseImg.src=cv.toDataURL();drawShapeNow(ctx,pX,pY,pX+4,pY+4);return;}strokeTex(ctx,pX,pY,pX+0.5,pY+0.5);};cv.onpointermove=e=>{if(!pDr)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*(cv.width/r.width),y=(e.clientY-r.top)*(cv.height/r.height);if(pTl==='2d'||pTl==='3d'){if(pBaseImg)ctx.drawImage(pBaseImg,0,0);drawShapeNow(ctx,pX,pY,x,y);return;}strokeTex(ctx,pX,pY,x,y);pX=x;pY=y;};cv.onpointerup=()=>{if(!pDr)return;pDr=0;pSn.push(cv.toDataURL());};pIn=1;}setPT('brush',document.querySelector('.ptab[data-p="brush"]'));}
-function pPalHTML(){const cols=new Array('#ffffff','#c3c3c3','#585858','#000000','#88001b','#ec1c24','#ff7f27','#ffca18','#fdeca6','#fff200','#c4ff0e','#0ed145','#8cfffb','#00a8f3','#3f48cc','#b83dba','#ffaec8','#b97a56');return '<div style="margin-top:6px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><b>Colour</b><input type="color" value="'+pCl+'" oninput="pCl=this.value" style="width:42px;height:24px;border:none;cursor:pointer"></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:3px">'+cols.map(c=>'<div onclick="pCl=\''+c+'\'" style="height:20px;background:'+c+';border:1px solid #94a3b8;border-radius:3px;cursor:pointer"></div>').join('')+'</div></div>';}
-function setPT(t,el){document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('b3d'));if(el)el.classList.add('b3d');const s=document.getElementById('pside');if(t==='brush'){pTl='marker';const tls=new Array(new Array('Marker','marker',10),new Array('Calligraphy','calli',16),new Array('Oil brush','oil',22),new Array('Watercolor','water',28),new Array('Pixel pen','pixel',5),new Array('Pencil','marker',3),new Array('Eraser','eraser',22),new Array('Crayon','crayon',18),new Array('Spray can','spray',32),new Array('Fill','fill',10));s.innerHTML='<b>Brushes</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:3px">'+tls.map(tl=>'<button class="bsm" style="padding:4px 5px;font-size:11px" onclick="pTl=\''+tl[1]+'\';pSz='+tl[2]+'">'+tl[0]+'</button>').join('')+'</div><label>Thickness: <span id="psz-v">'+pSz+'</span>px<input type="range" min="1" max="50" value="'+pSz+'" style="width:100%" oninput="pSz=+this.value;document.getElementById(\'psz-v\').textContent=pSz"></label>'+pPalHTML();}else if(t==='2d'||t==='3d'){pTl=t;pSh='rect';s.innerHTML='<b>'+(t==='3d'?'3D':'2D')+' Shapes</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"><button class="bsm" onclick="pSh=\'rect\'">Kotak</button><button class="bsm" onclick="pSh=\'circle\'">Lingkaran</button><button class="bsm" onclick="pSh=\'tri\'">Segitiga</button><button class="bsm" onclick="pSh=\'line\'">Garis</button></div>'+pPalHTML();}else if(t==='stk'){pTl='stk';pSh='\uD83C\uDF83';const sk=new Array('\uD83C\uDF83','\uD83D\uDC7B','\uD83D\uDC80','\u2B50','\u2764\uFE0F','\uD83D\uDD25','\uD83C\uDF32','\uD83D\uDC51');s.innerHTML='<b>Stickers</b><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">'+sk.map(k=>'<button class="bsm" style="font-size:18px" onclick="pSh=\''+k+'\'">'+k+'</button>').join('')+'</div>';}else if(t==='txt'){pTl='txt';s.innerHTML='<b>Text</b><input id="ptx" class="inp" style="background:#fff;color:#111" value="Paint 3D">'+pPalHTML();}else if(t==='eff'){s.innerHTML='<b>Effects</b><button class="bsm" onclick="document.getElementById(\'pcanv\').style.filter=\'sepia(0.6)\'">Warm</button><button class="bsm" onclick="document.getElementById(\'pcanv\').style.filter=\'invert(0.9)\'">Invert</button><button class="bsm" onclick="document.getElementById(\'pcanv\').style.filter=\'none\'">Normal</button>';}else if(t==='cnv'){s.innerHTML='<b>Canvas</b><button class="bsm" style="background:#dc2626" onclick="const c=document.getElementById(\'pcanv\'),x=c.getContext(\'2d\');x.fillStyle=\'#fff\';x.fillRect(0,0,c.width,c.height);pSn.push(c.toDataURL())">Clear</button>';}}
-function pUndo(){if(pSn.length<=1)return;pSn.pop();const i=new Image();i.src=pSn[pSn.length-1];i.onload=()=>document.getElementById('pcanv').getContext('2d').drawImage(i,0,0);}
-function pSave(){const a=document.createElement('a');a.download='paint-3d.png';a.href=document.getElementById('pcanv').toDataURL();a.click();}
-let wList=JSON.parse(localStorage.getItem('ck_wl')||'["Spider-Man: Into the Spider-Verse","Avatar: The Way of Water"]');
-{const f=i.files[0];if(f){const v=document.getElementById('tv-vid');v.src=URL.createObjectURL(f);v.play();}}
-function showDoomsday(){const v=document.getElementById('tv-vid'),b=document.getElementById('tv-banner');v.pause();v.style.display='none';b.style.display='block';}
-function loadVid(inp){const f=inp.files[0];if(f){const v=document.getElementById('tv-vid'),b=document.getElementById('tv-banner');b.style.display='none';v.style.display='block';v.src=URL.createObjectURL(f);v.play();}}
-
-
-function addWatch(){const inp=document.getElementById('tv-inp'),v=inp.value.trim();if(!v)return;wList.unshift(v);localStorage.setItem('ck_wl',JSON.stringify(wList));inp.value='';renderWatch();}
-function renderWatch(){document.getElementById('tv-list').innerHTML=wList.map((t,idx)=>'<div style="background:var(--card);padding:6px 8px;border-radius:6px;display:flex;justify-content:space-between"><span>&#127909; '+t+'</span><button onclick="wList.splice('+idx+',1);localStorage.setItem(\'ck_wl\',JSON.stringify(wList));renderWatch()" style="background:none;border:none;color:#ef4444;cursor:pointer">&#10005;</button></div>').join('');}
-let cBlks=new Array(),bx=150,by=215,bang=0,bcol='#38bdf8';
-function addBlk(t){cBlks.push(t);renderBlks();}
-function clearBlocks(){cBlks=new Array();renderBlks();resetStage();}
-function renderBlks(){const lbl={move:'Maju 30 langkah',turn:'Putar Kanan 45\u00B0',color:'Ganti Warna Acak',loop:'Ulangi 4x (Kotak)',say:'Ucapkan "Halo!"'},col={move:'#2563eb',turn:'#7c3aed',color:'#d97706',loop:'#059669',say:'#db2777'};document.getElementById('blk-stack').innerHTML=cBlks.map((b,i)=>'<div style="background:'+col[b]+';padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;display:flex;justify-content:space-between"><span>'+(i+1)+'. '+lbl[b]+'</span><span style="cursor:pointer" onclick="cBlks.splice('+i+',1);renderBlks()">&#10005;</span></div>').join('');}
-function resetStage(){const cv=document.getElementById('code-cv');if(!cv)return;const ctx=cv.getContext('2d');ctx.fillStyle='#0f172a';ctx.fillRect(0,0,cv.width,cv.height);bx=150;by=215;bang=0;bcol='#38bdf8';ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(bx,by,8,0,Math.PI*2);ctx.fill();}
-function runBlocks(){resetStage();const cv=document.getElementById('code-cv'),ctx=cv.getContext('2d');cBlks.forEach(b=>{const rep=b==='loop'?4:1;for(let k=0;k<rep;k++){if(b==='move'||b==='loop'){const nx=bx+Math.cos(bang)*30,ny=by+Math.sin(bang)*30;ctx.strokeStyle=bcol;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(nx,ny);ctx.stroke();bx=Math.max(15,Math.min(285,nx));by=Math.max(15,Math.min(415,ny));if(b==='loop')bang+=Math.PI/2;}else if(b==='turn')bang+=Math.PI/4;else if(b==='color')bcol='#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');else if(b==='say'){const s=document.getElementById('code-say');s.textContent='Halo dari Codeblock!';s.style.display='block';setTimeout(()=>s.style.display='none',2000);}}});ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(bx,by,8,0,Math.PI*2);ctx.fill();}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
-rBad();initProf();
-</script>
-</body>
-</html>
+function drawChess(){let root=document.getElementById('chessBoard');root.innerHTML='';for(let i=0;i<64;i++){let b=document.createElement('button');b.className='sq '+(((Math.floor(i/8)+i%8)%2)?'dark':'light')+(selected===i?' sel':'');let p=board[i];if(p!=='.'){let skin=document.getElementById('skin').value;let white=p===p.toUpperCase();b.innerHTML=skin==='halloween'?'<span class="piece">'+halloween[p]+'</span>':'<span class="piece '+(white?'white':'black')+'">'+classicPieceSvg(p)+'</span>'}b.setAttribute('aria-label',p==='.'?'Kotak kosong':(side(p)==='w'?'Bidak putih ':'Bidak hitam ')+p);b.onclick=()=>chessClick(i);root.appendChild(b)}document.getElementById('chessStatus').textContent=(turn==='w'?'Putih':'Hitam')+' jalan';let cs=document.getElementById('chessStatusSide');if(cs)cs.textContent=(turn==='w'?'Putih':'Hitam')+' jalan';document.getElementById('moveLog').textContent=moves.length?moves.join('  '):'Belum ada langkah.'}
+function side(p){return p==='.'?'-':p===p.toUpperCase()?'w':'b'}
+function pseudoMoves(from){let p=board[from],c=side(p),kind=p.toLowerCase(),r=Math.floor(from/8),f=from%8,out=[];const add=(rr,ff)=>{if(rr<0||rr>7||ff<0||ff>7)return false;let t=rr*8+ff;if(side(board[t])===c)return false;if(board[t].toLowerCase()==='k')return false;out.push(t);return board[t]==='.'};if(kind==='p'){let d=c==='w'?-1:1,start=c==='w'?6:1;if(r+d>=0&&r+d<8&&board[(r+d)*8+f]==='.'){add(r+d,f);if(r===start&&board[(r+2*d)*8+f]==='.')add(r+2*d,f)}for(let df of [-1,1])if(f+df>=0&&f+df<8&&r+d>=0&&r+d<8&&side(board[(r+d)*8+f+df])=== (c==='w'?'b':'w'))add(r+d,f+df)}else{let dirs=kind==='n'?[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]:kind==='k'?[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]]:[];if(kind==='b'||kind==='q')dirs.push(...[[-1,-1],[-1,1],[1,-1],[1,1]]);if(kind==='r'||kind==='q')dirs.push(...[[-1,0],[1,0],[0,-1],[0,1]]);for(let [dr,df] of dirs){let rr=r+dr,ff=f+df;while(rr>=0&&rr<8&&ff>=0&&ff<8){let cont=add(rr,ff);if(kind==='n'||kind==='k'||!cont)break;rr+=dr;ff+=df}}}return out}
+function chessClick(i){if(selected<0){if(board[i]!=='.'&&side(board[i])===turn){selected=i;drawChess()}return}if(i===selected){selected=-1;drawChess();return}if(side(board[i])===turn){selected=i;drawChess();return}let opts=pseudoMoves(selected);if(!opts.includes(i))return;history.push({board:board.slice(),turn,moves:moves.slice()});let p=board[selected];board[i]=p;board[selected]='.';if(p.toLowerCase()==='p'&&(i<8||i>=56))board[i]=turn==='w'?'Q':'q';moves.push((turn==='w'?'White ':'Black ')+String.fromCharCode(97+i%8)+(8-Math.floor(i/8)));turn=turn==='w'?'b':'w';selected=-1;drawChess()}
+function undoChess(){let h=history.pop();if(!h)return;board=h.board;turn=h.turn;moves=h.moves;selected=-1;drawChess()}
+resetChess();
+function chessTab(tab,btn){document.querySelectorAll('.chess-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let p=document.getElementById('chessPanel');if(tab==='moves')p.innerHTML='<h3>Daftar langkah</h3><p>'+(moves.length?moves.join(' · '):'Belum ada langkah.')+'</p>';else if(tab==='settings')p.innerHTML='<h3>Pengaturan</h3><p>Pilih set bidak melalui menu di atas papan. Tema Halloween hanya mengubah tampilan.</p><div class="chess-actions"><button onclick="resetChess()">Mulai ulang</button><button onclick="undoChess()">Urungkan</button></div>';else p.innerHTML='<h3>Permainan</h3><p>Pilih bidak, lalu pilih kotak tujuan. Tampilan ini terinspirasi ruang bermain Chess.com.</p><div class="chess-actions"><button class="primary" onclick="resetChess()">Permainan baru</button><button onclick="undoChess()">Urungkan</button></div><hr><p><b>Mode:</b> Lokal · 2 pemain</p><p><b>Status:</b> <span id="chessStatusSide">'+(turn==='w'?'Putih':'Hitam')+' jalan</span></p>'}
+</script></body></html>
