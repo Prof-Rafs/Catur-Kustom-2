@@ -35,6 +35,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 @media(max-width:560px){.scratch-layout{grid-template-columns:1fr}.scratch-cats{display:flex;overflow:auto;gap:5px}.scratch-cat{min-width:110px;width:auto}.scratch-palette{max-height:210px}.scratch-stage{grid-template-columns:1fr}.base-values{grid-template-columns:repeat(2,1fr)}.chessroom{padding:9px}}
 
 
+/* Board editor and saved-position preview */
+.board-modebar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.board-modebar button.active{background:#81b64c;color:#18220f;border-color:#81b64c}.board-editor-wrap{display:grid;grid-template-columns:minmax(260px,1fr) minmax(230px,.72fr);gap:16px;background:#282722;color:#f7f7f3;padding:16px;border-radius:12px;margin-top:14px}.board-editor-wrap[hidden],.board-preview-wrap[hidden]{display:none!important}.editor-board,.preview-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;overflow:hidden;border:4px solid #555;border-radius:5px}.editor-square,.preview-square{border:0;border-radius:0;aspect-ratio:1;padding:0;display:grid;place-items:center;font-size:clamp(19px,4vw,42px);line-height:1}.editor-square:nth-child(16n+1),.editor-square:nth-child(16n+3),.editor-square:nth-child(16n+5),.editor-square:nth-child(16n+7),.editor-square:nth-child(16n+10),.editor-square:nth-child(16n+12),.editor-square:nth-child(16n+14),.editor-square:nth-child(16n+16),.preview-square:nth-child(16n+1),.preview-square:nth-child(16n+3),.preview-square:nth-child(16n+5),.preview-square:nth-child(16n+7),.preview-square:nth-child(16n+10),.preview-square:nth-child(16n+12),.preview-square:nth-child(16n+14),.preview-square:nth-child(16n+16){background:#eeeed2;color:#202020}.editor-square:nth-child(16n+2),.editor-square:nth-child(16n+4),.editor-square:nth-child(16n+6),.editor-square:nth-child(16n+8),.editor-square:nth-child(16n+9),.editor-square:nth-child(16n+11),.editor-square:nth-child(16n+13),.editor-square:nth-child(16n+15),.preview-square:nth-child(16n+2),.preview-square:nth-child(16n+4),.preview-square:nth-child(16n+6),.preview-square:nth-child(16n+8),.preview-square:nth-child(16n+9),.preview-square:nth-child(16n+11),.preview-square:nth-child(16n+13),.preview-square:nth-child(16n+15){background:#769656;color:#fff}.editor-square .piece,.preview-square .piece{width:91%;height:91%;display:grid;place-items:center;filter:drop-shadow(0 1px 1px #0004)}.editor-square .piece svg,.preview-square .piece svg{width:100%;height:100%;display:block}.editor-square .piece.white,.preview-square .piece.white{color:#faf9f2}.editor-square .piece.black,.preview-square .piece.black{color:#24262b}.editor-halloween-piece{font-size:clamp(19px,4vw,42px);line-height:1}.editor-square.selected{outline:4px solid #facc15;outline-offset:-4px}.editor-tools{display:flex;flex-direction:column;gap:10px}.editor-palette{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.editor-palette button{padding:8px 4px;background:#414039;color:white;border-color:#666}.editor-palette button.active{outline:3px solid #facc15}.editor-tools input,.editor-tools select{width:100%;padding:9px;border-radius:7px;border:1px solid #777;background:#fff;color:#222}.editor-tools label{font-size:13px;color:#ddd}.board-preview-wrap{background:#282722;color:#f7f7f3;padding:16px;border-radius:12px;margin-top:14px}.preview-grid{display:grid;grid-template-columns:minmax(250px,560px) minmax(200px,1fr);gap:16px;align-items:start}.editor-note{color:#ccc;font-size:13px;line-height:1.45}@media(max-width:760px){.board-editor-wrap,.preview-grid{grid-template-columns:1fr}}
 /* Workspace redesign: Chess lobby, Paint Studio and two block editors */
 .chess-lobby{background:#262522;color:#f8f8f5;border-radius:14px;padding:22px;min-height:520px}.lobby-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.lobby-brand{font-size:25px;font-weight:850}.lobby-grid{display:grid;grid-template-columns:minmax(250px,1.2fr) minmax(220px,.8fr);gap:18px;margin-top:22px}.lobby-hero{background:linear-gradient(140deg,#405d38,#243a2a);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:330px}.lobby-hero h2{font-size:30px;margin:10px 0}.lobby-hero p,.lobby-card p{color:#d1d5cc;line-height:1.5}.lobby-play{font-size:18px;padding:15px 20px;background:#81b64c;color:#15200f;border:0;font-weight:800}.lobby-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lobby-card{background:#393833;border-radius:12px;padding:17px;text-align:left;color:#fff;border:1px solid #4d4b44;min-height:145px}.lobby-card b{display:block;font-size:17px;margin:8px 0}.lobby-card span{font-size:27px}.lobby-card p{font-size:12px;margin:0}.chessroom[hidden],.chess-lobby[hidden]{display:none!important}
 .paint3d{background:#e9edf3;border:1px solid #c8d0dc;border-radius:10px;overflow:hidden}.paint-ribbon{background:#f8fafc;border-bottom:1px solid #cbd5e1;padding:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.paint-ribbon button{border-radius:5px;padding:9px 12px}.paint-ribbon button.active{background:#dbeafe;border-color:#3b82f6;color:#1d4ed8}.paint-ribbon .toolgroup{display:flex;gap:5px;align-items:center;padding-right:10px;border-right:1px solid #cbd5e1}.paint-ribbon input[type=color]{width:34px;height:32px}.paint-workarea{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:490px}.paint-side{background:#f8fafc;border-right:1px solid #cbd5e1;padding:12px}.paint-side h3{font-size:13px;margin:4px 0 10px}.paint-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.paint-swatches button{width:25px;height:25px;padding:0;border:1px solid #9ca3af;border-radius:4px}.paint-canvas-wrap{padding:18px;background:#dfe5ed;display:grid;place-items:center;overflow:auto}#paintCanvas{background:white;border:1px solid #aab4c2;border-radius:2px;box-shadow:0 3px 12px #0002;width:100%;height:min(58vh,520px);touch-action:none;display:block}.paint-tool-note{font-size:12px;color:#64748b;line-height:1.45}
@@ -63,7 +65,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 <section class="window" id="chess"><div class="winbar"><strong>♟ Catur Kustomku</strong><button onclick="showHome()">✕ Tutup</button></div><div class="winbody">
  <div class="row back"><button onclick="showHome()">← Kembali ke menu</button><span class="spacer"></span><span class="muted">Chess hub</span></div>
  <div class="chess-lobby" id="chessLobby"><div class="lobby-head"><div class="lobby-brand">♟ Catur Kustomku</div><span style="color:#c9c7c1">Main • Belajar • Tantangan</span></div><div class="lobby-grid"><div class="lobby-hero"><div><div style="font-size:46px">♟ ♞ ♜</div><h2>Main catur sekarang</h2><p>Mulai pertandingan lokal dua pemain di satu perangkat. Pilih bidak dan susun strategi!</p></div><button class="lobby-play" onclick="startChessRoom()">▶ Mainkan</button></div><div class="lobby-options"><button class="lobby-card" onclick="startChessRoom()"><span>👥</span><b>Main lokal</b><p>Dua pemain bergantian di perangkat yang sama.</p></button><button class="lobby-card" onclick="startChessRoom()"><span>⚡</span><b>Permainan cepat</b><p>Langsung masuk ke papan catur.</p></button><button class="lobby-card" onclick="startChessRoom()"><span>🎨</span><b>Koleksi bidak</b><p>Pilih tema klasik atau Halloween.</p></button><button class="lobby-card" onclick="startChessRoom()"><span>📜</span><b>Riwayat langkah</b><p>Lihat langkah selama pertandingan.</p></button></div></div></div>
- <div class="chessroom" id="chessRoom" hidden><div class="chessmain"><div class="chess-top"><b>♟ Catur Kustomku</b><label>Set bidak <select id="skin" onchange="drawChess()"><option value="classic">Klasik</option><option value="halloween">Halloween 🎃</option></select></label></div>
+ <div class="board-modebar" id="boardModebar" hidden>
+  <button id="modePlay" class="active" onclick="showBoardMode('play')">♟ Play Normal</button>
+  <button id="modeEditor" onclick="showBoardMode('editor')">🛠 Board Editor</button>
+  <button id="modePreview" onclick="showBoardMode('preview')">👁 Preview After Board Editor</button>
+ </div>
+ <section class="board-editor-wrap" id="boardEditor" hidden>
+  <div><h3>Board Editor</h3><p class="editor-note">Pilih bidak dari palet, lalu klik kotak untuk meletakkannya. Pilih Hapus untuk mengosongkan kotak.</p><div id="editorBoard" class="editor-board" aria-label="Board editor"></div></div>
+  <div class="editor-tools"><h3>Alat & bidak</h3><label>Warna bidak<select id="editorColor"><option value="w">Putih</option><option value="b">Hitam</option></select></label><div id="editorPalette" class="editor-palette"></div><button onclick="selectEditorTool('erase')">⌫ Hapus bidak</button><hr style="width:100%;border-color:#555"><h3>Buat bidak baru</h3><label>Nama bidak<input id="customPieceName" maxlength="24" placeholder="Contoh: Treepot"></label><label>Simbol bidak<input id="customPieceSymbol" maxlength="3" placeholder="Contoh: 🌳"></label><label>Gerakan dasar<select id="customPieceMove"><option value="queen">Ratu + Raja (Queen)</option><option value="rook">Benteng (Rook)</option><option value="bishop">Gajah (Bishop)</option><option value="knight">Kuda (Knight)</option><option value="king">Raja (King)</option><option value="pawn">Pion (Pawn)</option></select></label><button class="primary" onclick="createCustomEditorPiece()">＋ Buat bidak</button><div id="customPieceList" class="editor-note">Belum ada bidak kustom.</div><div class="row"><button onclick="clearEditorBoard()">🧹 Clear Board</button><button onclick="resetEditorBoard()">Atur awal</button></div><button class="lobby-play" onclick="saveBoardEditor()">✓ Save Changes</button><p id="editorSaveStatus" class="editor-note">Perubahan belum disimpan.</p></div>
+ </section>
+ <section class="board-preview-wrap" id="boardPreview" hidden><h3>Preview After Board Editor</h3><p class="editor-note">Papan ini bisa dimainkan langsung oleh dua pemain. Klik bidak, lalu klik kotak tujuan.</p><div class="preview-grid"><div><div id="previewBoard" class="preview-board"></div><div class="row" style="margin-top:10px"><button onclick="undoPreviewGame()">↶ Urungkan</button><button onclick="resetPreviewGame()">⟲ Ulangi posisi tersimpan</button></div></div><div><h3>Preview Game</h3><div id="previewDetails" class="editor-note">Belum ada perubahan tersimpan.</div><p id="previewStatus" class="editor-note">Simpan susunan dari Board Editor untuk mulai bermain.</p><div id="previewMoveLog" class="editor-note">Belum ada langkah.</div><button onclick="showBoardMode('editor')">← Kembali ke Board Editor</button><button class="lobby-play" onclick="showBoardMode('play')">▶ Play Normal</button></div></div></section>
+ <div class="chessroom" id="chessRoom" hidden><div class="chessmain"><div class="chess-top"><b>♟ Catur Kustomku</b><label>Set bidak <select id="skin" onchange="drawChess();renderEditorBoard();renderPreviewBoard()"><option value="classic">Klasik</option><option value="halloween">Halloween 🎃</option></select></label></div>
  <div class="chess-player"><span class="avatar">♟</span><b>Hitam</b><span class="spacer"></span><span>—</span></div><div id="chessBoard"></div><div class="chess-player"><span class="avatar">♙</span><b>Putih</b><span class="spacer"></span><span>—</span></div>
  <div class="row" style="margin-top:12px"><button onclick="resetChess()">⟲ Mulai ulang</button><button onclick="undoChess()">↶ Urungkan</button><span class="spacer"></span><b id="chessStatus">Putih jalan</b></div><div id="chessResult" class="chess-result" hidden aria-live="polite"></div></div>
  <aside class="chess-sidepanel"><div class="chess-tabs"><button class="active" onclick="chessTab('game',this)">Permainan</button><button onclick="chessTab('moves',this)">Langkah</button><button onclick="chessTab('settings',this)">Pengaturan</button></div><div class="chess-panel-content" id="chessPanel"><h3>Permainan baru</h3><p>Pilih bidak, lalu pilih kotak tujuan. Tampilan ini terinspirasi ruang bermain Chess.com.</p><div class="chess-actions"><button class="primary" onclick="resetChess()">Permainan baru</button><button onclick="undoChess()">Urungkan</button></div><hr><p><b>Mode:</b> Lokal · 2 pemain</p><p><b>Status:</b> <span id="chessStatusSide">Putih jalan</span></p><hr><h3>Daftar langkah</h3><p id="moveLog">Belum ada langkah.</p></div><div id="drawControls" class="draw-controls"></div></aside></div>
@@ -84,7 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 <script>
 const apps=['chess','calculator','paint','media','code','guide'];
 function openApp(id){document.getElementById('home').style.display='none';apps.forEach(a=>document.getElementById(a).classList.toggle('active',a===id));if(id==='paint')resizePaint();if(id==='code'){initCodeEditors();setCodeMode('scratch')}if(id==='chess'){document.getElementById('chessLobby').hidden=false;document.getElementById('chessRoom').hidden=true}}
-function startChessRoom(){document.getElementById('chessLobby').hidden=true;document.getElementById('chessRoom').hidden=false;resetChess()}
+function startChessRoom(){document.getElementById('chessLobby').hidden=true;document.getElementById('chessRoom').hidden=false;document.getElementById('boardModebar').hidden=false;initBoardEditor();showBoardMode('play');resetChess()}
 function showHome(){apps.forEach(a=>document.getElementById(a).classList.remove('active'));document.getElementById('home').style.display='block'}
 document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'short',day:'numeric',month:'short'}).format(new Date());
 // Calculator modes
@@ -137,6 +149,101 @@ let board=[],turn='w',selected=-1,history=[],moves=[],castle={K:true,Q:true,k:tr
 const glyphs={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const halloween={K:'🎃',Q:'🧙',R:'🪦',B:'🕯️',N:'🦇',P:'👻',k:'🎃',q:'🧙',r:'🪦',b:'🕯️',n:'🦇',p:'👻'};
 const other=c=>c==='w'?'b':'w';
+// Board Editor: edits are saved separately from Play Normal and shown in Preview.
+const editorGlyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+let editorBoard=[],editorTool='P',editorCustomPieces=[],savedEditorBoard=null;
+const editorPaletteItems=[['K','♔ Raja'],['Q','♕ Ratu'],['R','♖ Benteng'],['B','♗ Gajah'],['N','♘ Kuda'],['P','♙ Pion']];
+function defaultEditorBoard(){return initial.join('').split('').map(p=>p==='.'?null:{piece:p.toUpperCase(),color:p===p.toUpperCase()?'w':'b',customId:null})}
+function initBoardEditor(){try{let raw=localStorage.getItem('ck-board-editor-v1');if(raw){let data=JSON.parse(raw);editorBoard=Array.isArray(data.board)&&data.board.length===64?data.board:defaultEditorBoard();editorCustomPieces=Array.isArray(data.customPieces)?data.customPieces:[];savedEditorBoard=JSON.parse(JSON.stringify(editorBoard))}else{editorBoard=defaultEditorBoard();editorCustomPieces=[];savedEditorBoard=null}}catch(e){editorBoard=defaultEditorBoard();editorCustomPieces=[];savedEditorBoard=null}renderEditorPalette();renderEditorBoard();renderCustomPieceList();renderPreviewBoard()}
+function editorPieceNode(item){
+ if(!item)return null;
+ const node=document.createElement('span');
+ if(item.customId){const c=editorCustomPieces.find(x=>x.id===item.customId);node.className='piece editor-custom-piece '+(item.color==='w'?'white':'black');node.textContent=c?c.symbol:'?';return node;}
+ const code=item.color==='w'?String(item.piece).toUpperCase():String(item.piece).toLowerCase();
+ const skin=document.getElementById('skin')?.value||'classic';
+ if(skin==='halloween'){node.className='piece editor-halloween-piece';node.textContent=halloween[code]||'�';}
+ else{node.className='piece '+(item.color==='w'?'white':'black');node.innerHTML=classicPieceSvg(code);}
+ return node;
+}
+function renderEditorPalette(){let root=document.getElementById('editorPalette');if(!root)return;root.innerHTML='';editorPaletteItems.forEach(([piece,label])=>{let b=document.createElement('button');b.textContent=label;b.className=editorTool===piece?'active':'';b.onclick=()=>selectEditorTool(piece);root.append(b)});editorCustomPieces.forEach(c=>{let b=document.createElement('button');b.textContent=c.symbol+' '+c.name;b.className=editorTool==='custom:'+c.id?'active':'';b.onclick=()=>selectEditorTool('custom:'+c.id);root.append(b)})}
+function selectEditorTool(tool){editorTool=tool;renderEditorPalette()}
+function renderEditorBoard(){let root=document.getElementById('editorBoard');if(!root)return;root.innerHTML='';editorBoard.forEach((item,i)=>{let b=document.createElement('button');b.className='editor-square';b.type='button';b.title='abcdefgh'[i%8]+(8-Math.floor(i/8));const pieceNode=editorPieceNode(item);if(pieceNode)b.append(pieceNode);b.onclick=()=>editBoardSquare(i);root.append(b)})}
+function editBoardSquare(i){if(editorTool==='erase'){editorBoard[i]=null}else if(editorTool.startsWith('custom:')){let id=editorTool.slice(7);if(editorCustomPieces.some(x=>x.id===id))editorBoard[i]={piece:'X',color:document.getElementById('editorColor').value,customId:id}}else{editorBoard[i]={piece:editorTool,color:document.getElementById('editorColor').value,customId:null}}renderEditorBoard();document.getElementById('editorSaveStatus').textContent='Ada perubahan yang belum disimpan.'}
+function clearEditorBoard(){editorBoard=Array(64).fill(null);renderEditorBoard();document.getElementById('editorSaveStatus').textContent='Papan dikosongkan. Klik Save Changes untuk menyimpan.'}
+function resetEditorBoard(){editorBoard=defaultEditorBoard();renderEditorBoard();document.getElementById('editorSaveStatus').textContent='Susunan awal dipulihkan. Klik Save Changes untuk menyimpan.'}
+function createCustomEditorPiece(){let name=document.getElementById('customPieceName').value.trim(),symbol=document.getElementById('customPieceSymbol').value.trim(),movement=document.getElementById('customPieceMove').value;if(!name||!symbol){alert('Isi nama dan simbol bidak terlebih dahulu.');return}let id='custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);editorCustomPieces.push({id,name,symbol,movement});editorTool='custom:'+id;document.getElementById('customPieceName').value='';document.getElementById('customPieceSymbol').value='';renderEditorPalette();renderCustomPieceList();document.getElementById('editorSaveStatus').textContent='Bidak baru dibuat. Pilih kotak untuk menaruhnya, lalu Save Changes.'}
+function renderCustomPieceList(){let root=document.getElementById('customPieceList');if(!root)return;root.innerHTML=editorCustomPieces.length?'Bidak kustom: '+editorCustomPieces.map(x=>x.symbol+' '+x.name+' ('+x.movement+')').join(' • '):'Belum ada bidak kustom.'}
+function saveBoardEditor(){savedEditorBoard=JSON.parse(JSON.stringify(editorBoard));try{localStorage.setItem('ck-board-editor-v1',JSON.stringify({board:savedEditorBoard,customPieces:editorCustomPieces}))}catch(e){}document.getElementById('editorSaveStatus').textContent='✓ Changes saved! Buka Preview After Board Editor untuk melihat hasilnya.';resetPreviewGame();showBoardMode('preview')}
+let previewPosition=[],previewCustomAt=Array(64).fill(null),previewTurn='w',previewSelected=-1,previewUndoStack=[],previewMoveList=[],previewOver=false;
+function editorItemToCode(item){
+ if(!item)return '.';
+ let kind=item.piece;
+ if(item.customId){const cp=editorCustomPieces.find(x=>x.id===item.customId);const map={queen:'q',rook:'r',bishop:'b',knight:'n',king:'k',pawn:'p'};kind=map[cp?.movement]||'q'}
+ kind=String(kind||'p').toLowerCase();
+ return item.color==='w'?kind.toUpperCase():kind;
+}
+function previewWithEngine(fn){
+ const saved={board,turn,castle,epSquare};
+ board=previewPosition.slice();turn=previewTurn;castle={K:false,Q:false,k:false,q:false};epSquare=-1;
+ let result=fn();
+ board=saved.board;turn=saved.turn;castle=saved.castle;epSquare=saved.epSquare;
+ return result;
+}
+function previewLegalMoves(){return previewWithEngine(()=>legalMoves(previewTurn))}
+function previewCheck(){return previewWithEngine(()=>inCheck(previewPosition,previewTurn))}
+function previewStatusText(){
+ const legal=previewLegalMoves(),check=previewCheck();
+ if(!legal.length)return check?'SKAKMAT! '+(other(previewTurn)==='w'?'Putih':'Hitam')+' menang.':'REMIS — PAT.';
+ return (previewTurn==='w'?'Putih':'Hitam')+' jalan'+(check?' — SKAK!':'');
+}
+function resetPreviewGame(){
+ if(!savedEditorBoard){renderPreviewBoard();return}
+ previewPosition=savedEditorBoard.map(editorItemToCode);
+ previewCustomAt=savedEditorBoard.map(item=>item?.customId?{...item}:null);
+ previewTurn='w';previewSelected=-1;previewUndoStack=[];previewMoveList=[];previewOver=false;renderPreviewBoard();
+}
+function undoPreviewGame(){
+ const prev=previewUndoStack.pop();if(!prev)return;
+ previewPosition=prev.position;previewCustomAt=prev.customAt;previewTurn=prev.turn;previewMoveList=prev.moves;previewSelected=-1;previewOver=false;renderPreviewBoard();
+}
+function previewClick(i){
+ if(previewOver)return;
+ const legal=previewLegalMoves();
+ if(previewSelected<0){if(previewPosition[i]!=='.'&&side(previewPosition[i])===previewTurn){previewSelected=i;renderPreviewBoard()}return}
+ if(i===previewSelected){previewSelected=-1;renderPreviewBoard();return}
+ if(previewPosition[i]!=='.'&&side(previewPosition[i])===previewTurn){previewSelected=i;renderPreviewBoard();return}
+ const m=legal.find(x=>x.from===previewSelected&&x.to===i);if(!m)return;
+ previewUndoStack.push({position:previewPosition.slice(),customAt:previewCustomAt.map(x=>x?{...x}:null),turn:previewTurn,moves:previewMoveList.slice()});
+ const moving=previewPosition[m.from],custom=previewCustomAt[m.from];
+ previewPosition=previewWithEngine(()=>applyMove(previewPosition,m,previewTurn));
+ previewCustomAt[m.from]=null;previewCustomAt[m.to]=custom?{...custom}:null;
+ if(m.promotion)previewCustomAt[m.to]=null;
+ previewMoveList.push((previewTurn==='w'?'Putih ':'Hitam ')+(moving.toUpperCase()==='P'?'':moving.toUpperCase())+squareName(m.to));
+ previewTurn=other(previewTurn);previewSelected=-1;
+ const status=previewStatusText();previewOver=status.startsWith('SKAKMAT')||status.startsWith('REMIS');renderPreviewBoard();
+}
+function renderPreviewBoard(){
+ let root=document.getElementById('previewBoard'),details=document.getElementById('previewDetails');if(!root)return;
+ if(!savedEditorBoard){root.innerHTML='<p style="grid-column:1/-1;padding:12px">Belum ada posisi yang disimpan.</p>';if(details)details.textContent='Buka Board Editor, susun bidak, lalu tekan Save Changes.';return}
+ if(!previewPosition.length)resetPreviewGame();
+ root.innerHTML='';const legal=previewSelected>=0?previewLegalMoves().filter(m=>m.from===previewSelected).map(m=>m.to):[];
+ previewPosition.forEach((code,i)=>{
+  let cell=document.createElement('button');cell.type='button';cell.className='preview-square'+(previewSelected===i?' selected':'');cell.setAttribute('aria-label','Kotak '+squareName(i));
+  const custom=previewCustomAt[i];
+  if(code!=='.'){
+   let item=custom||{piece:code.toUpperCase(),color:side(code),customId:null};
+   const pieceNode=editorPieceNode(item);if(pieceNode)cell.append(pieceNode);
+  }
+  if(legal.includes(i)){let dot=document.createElement('span');dot.className=code==='.'?'move-dot':'capture-ring';cell.append(dot)}
+  cell.onclick=()=>previewClick(i);root.append(cell);
+ });
+ let count=previewPosition.filter(x=>x!=='.').length;
+ if(details)details.textContent=count+' bidak di papan • '+editorCustomPieces.length+' jenis bidak kustom. Klik bidak untuk memilih dan kotak tujuan untuk bergerak.';
+ let status=document.getElementById('previewStatus');if(status)status.textContent=previewStatusText();
+ let log=document.getElementById('previewMoveLog');if(log)log.textContent=previewMoveList.length?previewMoveList.map((m,i)=>(i+1)+'. '+m).join('  •  '):'Belum ada langkah.';
+}
+function showBoardMode(mode){let editor=document.getElementById('boardEditor'),preview=document.getElementById('boardPreview'),room=document.getElementById('chessRoom');editor.hidden=mode!=='editor';preview.hidden=mode!=='preview';room.hidden=mode!=='play';['play','editor','preview'].forEach(x=>document.getElementById('mode'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===mode));if(mode==='preview')renderPreviewBoard()}
+
 function side(p){return !p||p==='.'?'-':p===p.toUpperCase()?'w':'b'}
 function resetChess(){board=initial.join('').split('');turn='w';selected=-1;history=[];moves=[];castle={K:true,Q:true,k:true,q:true};epSquare=-1;gameOver=false;halfmoveClock=0;positionTrail=[];drawResult=null;drawOffer=null;positionTrail.push(positionKey());drawChess()}
 function classicPieceSvg(piece){
