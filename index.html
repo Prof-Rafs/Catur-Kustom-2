@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="./manifest.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Catur Kustomku — Desktop</title>
 <style>
 :root{--bg:#f3f6fb;--panel:#fff;--ink:#20242b;--muted:#687386;--accent:#2563eb;--line:#dfe5ee;--shadow:0 14px 38px #26344a18}
@@ -221,4 +223,10 @@ function clearJrDraw(){jrCtx.clearRect(0,0,jrCanvas.width,jrCanvas.height)}
 function jrPoint(e){let r=jrCanvas.getBoundingClientRect();return{x:(e.clientX-r.left)*jrCanvas.width/r.width,y:(e.clientY-r.top)*jrCanvas.height/r.height}}
 jrCanvas.addEventListener('pointerdown',e=>{jrDrawing=true;jrLast=jrPoint(e);jrCanvas.setPointerCapture(e.pointerId)});jrCanvas.addEventListener('pointermove',e=>{if(!jrDrawing)return;let p=jrPoint(e);jrCtx.strokeStyle=document.getElementById('jrColor').value;jrCtx.lineWidth=jrSize;jrCtx.lineCap='round';jrCtx.beginPath();jrCtx.moveTo(jrLast.x,jrLast.y);jrCtx.lineTo(p.x,p.y);jrCtx.stroke();jrLast=p});jrCanvas.addEventListener('pointerup',()=>jrDrawing=false);jrCanvas.addEventListener('pointercancel',()=>jrDrawing=false);
 
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA service worker:', err)));
+}
+</script>
+</body></html>
